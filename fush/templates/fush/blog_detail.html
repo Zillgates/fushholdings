@@ -1,0 +1,200 @@
+{% extends 'fush/base.html' %}
+
+{% block title %}{{ post.title }} - {{ company_name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center fade-in">
+                <span class="badge-teal mb-3">Blog</span>
+                <h1 class="display-5 fw-bold mb-4">{{ post.title }}</h1>
+                <div class="d-flex justify-content-center align-items-center gap-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle bg-primary-teal text-white d-flex align-items-center justify-content-center me-2" 
+                             style="width: 40px; height: 40px;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="text-muted">{{ post.author }}</span>
+                    </div>
+                    <div>
+                        <span class="text-muted">
+                            <i class="fas fa-calendar-alt me-1"></i>
+                            {{ post.published_date|date:"F d, Y" }}
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-muted">
+                            <i class="fas fa-eye me-1"></i>
+                            {{ post.views }} views
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Featured Image -->
+                <div class="mb-5">
+                    <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                         class="img-fluid rounded-3 shadow-lg" 
+                         alt="{{ post.title }}">
+                </div>
+                
+                <!-- Content -->
+                <div class="blog-content mb-5">
+                    {{ post.content|safe }}
+                    
+                    {% if not post.content %}
+                    <h3>Introduction</h3>
+                    <p>The technology landscape is constantly evolving, with new innovations emerging at an unprecedented pace. Businesses that fail to adapt risk falling behind their competitors. In this comprehensive guide, we'll explore the key technology trends shaping 2024 and how your business can leverage them for growth.</p>
+                    
+                    <h3>The Rise of Artificial Intelligence</h3>
+                    <p>Artificial Intelligence continues to revolutionize industries across the globe. From machine learning algorithms that predict customer behavior to natural language processing that enhances customer service, AI is no longer a luxury but a necessity for competitive businesses.</p>
+                    
+                    <blockquote class="blockquote border-start border-3 border-primary-teal ps-4 py-2 my-4">
+                        <p class="mb-0">"Technology is best when it brings people together."</p>
+                        <footer class="blockquote-footer mt-2">Matt Mullenweg</footer>
+                    </blockquote>
+                    
+                    <h3>Cloud Computing Evolution</h3>
+                    <p>Cloud technology has moved beyond simple storage solutions. Today's cloud platforms offer sophisticated tools for data analytics, machine learning, and IoT integration. The shift to hybrid and multi-cloud strategies is enabling businesses to optimize costs while maintaining flexibility.</p>
+                    
+                    <h3>Cybersecurity in the Digital Age</h3>
+                    <p>With increased digital transformation comes greater security risks. Implementing robust cybersecurity measures is no longer optional. We'll discuss best practices for securing your digital assets in an increasingly connected world.</p>
+                    
+                    <h3>Conclusion</h3>
+                    <p>Staying ahead in today's technology landscape requires continuous learning and adaptation. By embracing these trends and implementing strategic technology solutions, businesses can position themselves for success in the digital age.</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Tags -->
+                <div class="mb-5">
+                    <h5 class="mb-3"><i class="fas fa-tags text-primary-teal me-2"></i>Tags</h5>
+                    <div>
+                        <span class="badge-teal me-2 mb-2">Technology</span>
+                        <span class="badge-warm me-2 mb-2">Innovation</span>
+                        <span class="badge-teal me-2 mb-2">Digital Transformation</span>
+                        <span class="badge-warm me-2 mb-2">AI</span>
+                        <span class="badge-teal me-2 mb-2">Cloud Computing</span>
+                    </div>
+                </div>
+                
+                <!-- Share -->
+                <div class="mb-5">
+                    <h5 class="mb-3"><i class="fas fa-share-alt text-primary-teal me-2"></i>Share This Article</h5>
+                    <div class="social-icons">
+                        <a href="#" class="btn btn-outline-primary me-2 mb-2">
+                            <i class="fab fa-twitter me-1"></i> Twitter
+                        </a>
+                        <a href="#" class="btn btn-outline-primary me-2 mb-2">
+                            <i class="fab fa-linkedin-in me-1"></i> LinkedIn
+                        </a>
+                        <a href="#" class="btn btn-outline-primary me-2 mb-2">
+                            <i class="fab fa-facebook-f me-1"></i> Facebook
+                        </a>
+                        <a href="#" class="btn btn-outline-primary mb-2">
+                            <i class="fas fa-envelope me-1"></i> Email
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Author Bio -->
+                <div class="card border-0 bg-light-gray mb-5">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 text-center mb-3 mb-md-0">
+                                <div class="rounded-circle bg-primary-teal text-white d-flex align-items-center justify-content-center mx-auto" 
+                                     style="width: 100px; height: 100px;">
+                                    <i class="fas fa-user fa-2x"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <h5 class="mb-2">{{ post.author }}</h5>
+                                <p class="text-muted mb-3">Technology Writer & Industry Analyst with 10+ years of experience covering emerging technologies and digital transformation.</p>
+                                <div class="social-icons">
+                                    <a href="#" class="text-primary-teal me-3">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="#" class="text-primary-teal me-3">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="#" class="text-primary-teal">
+                                        <i class="fab fa-medium"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Related Articles -->
+                <div class="mb-5">
+                    <h3 class="mb-4">Related Articles</h3>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body p-4">
+                                    <span class="badge-teal mb-2">AI</span>
+                                    <h5 class="card-title mb-3">The Future of Machine Learning in Business</h5>
+                                    <p class="card-text text-muted mb-3">Explore how machine learning is transforming business operations and decision-making processes.</p>
+                                    <a href="#" class="text-primary-teal text-decoration-none">
+                                        Read More <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body p-4">
+                                    <span class="badge-warm mb-2">Cloud</span>
+                                    <h5 class="card-title mb-3">Cloud Migration Best Practices for 2024</h5>
+                                    <p class="card-text text-muted mb-3">Learn the essential strategies for successful cloud migration and optimization.</p>
+                                    <a href="#" class="text-primary-teal text-decoration-none">
+                                        Read More <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Comments (Placeholder) -->
+                <div class="mb-5">
+                    <h3 class="mb-4">Comments</h3>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Comments feature will be available soon. Stay tuned!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--dark-gray), #1f2937);">
+    <div class="container">
+        <div class="row align-items-center text-center text-lg-start">
+            <div class="col-lg-6 text-white mb-4 mb-lg-0">
+                <h3 class="mb-3">Never Miss an Update</h3>
+                <p class="mb-0">Subscribe to our newsletter for the latest technology insights delivered to your inbox.</p>
+            </div>
+            <div class="col-lg-6">
+                <form class="d-flex">
+                    <input type="email" class="form-control me-2" placeholder="Enter your email">
+                    <button class="btn btn-primary" type="submit">Subscribe</button>
+                </form>
+                <p class="text-muted small mt-2 mb-0">No spam, unsubscribe at any time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

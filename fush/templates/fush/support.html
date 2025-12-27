@@ -1,0 +1,250 @@
+{% extends 'fush/base.html' %}
+
+{% block title %}Support - {{ company_name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center fade-in">
+                <span class="badge-teal mb-3">Help & Support</span>
+                <h1 class="display-5 fw-bold mb-4">How Can We Help You Today?</h1>
+                <p class="lead mb-4">We're committed to providing excellent support. Find answers, get help, or contact our support team for assistance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Support Options -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-lg text-center p-4 h-100">
+                    <div class="service-icon mx-auto mb-4" style="background: linear-gradient(135deg, var(--warm-coral), var(--coral-light));">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h4 class="mb-3">FAQ Center</h4>
+                    <p class="text-muted mb-4">Find instant answers to common questions in our comprehensive FAQ section.</p>
+                    <a href="{% url 'faq' %}" class="btn btn-outline-primary w-100">
+                        Browse FAQs
+                    </a>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card border-0 shadow-lg text-center p-4 h-100">
+                    <div class="service-icon mx-auto mb-4">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h4 class="mb-3">Documentation</h4>
+                    <p class="text-muted mb-4">Access detailed guides, tutorials, and technical documentation for our services.</p>
+                    <a href="#" class="btn btn-outline-primary w-100">
+                        View Docs
+                    </a>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card border-0 shadow-lg text-center p-4 h-100">
+                    <div class="service-icon mx-auto mb-4" style="background: linear-gradient(135deg, var(--warm-coral), var(--coral-light));">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4 class="mb-3">Contact Support</h4>
+                    <p class="text-muted mb-4">Get personalized assistance from our dedicated support team.</p>
+                    <a href="{% url 'contact' %}" class="btn btn-primary w-100">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Support Topics -->
+<section class="py-5 bg-light-gray">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title text-center">Popular Support Topics</h2>
+            <p class="text-muted">Browse through our most requested help categories</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card border-0 bg-white h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="service-icon flex-shrink-0 me-3">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Cloud Services</h5>
+                                <p class="text-muted small mb-0">Setup, migration, and management</p>
+                            </div>
+                        </div>
+                        <a href="#" class="text-primary-teal text-decoration-none small">
+                            View articles <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card border-0 bg-white h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="service-icon flex-shrink-0 me-3" style="background: linear-gradient(135deg, var(--warm-coral), var(--coral-light));">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Security</h5>
+                                <p class="text-muted small mb-0">Security setup and best practices</p>
+                            </div>
+                        </div>
+                        <a href="#" class="text-primary-teal text-decoration-none small">
+                            View articles <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card border-0 bg-white h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="service-icon flex-shrink-0 me-3">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Billing</h5>
+                                <p class="text-muted small mb-0">Invoices, payments, and plans</p>
+                            </div>
+                        </div>
+                        <a href="#" class="text-primary-teal text-decoration-none small">
+                            View articles <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card border-0 bg-white h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="service-icon flex-shrink-0 me-3" style="background: linear-gradient(135deg, var(--warm-coral), var(--coral-light));">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Technical</h5>
+                                <p class="text-muted small mb-0">API, integrations, and troubleshooting</p>
+                            </div>
+                        </div>
+                        <a href="#" class="text-primary-teal text-decoration-none small">
+                            View articles <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Support -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <h2 class="mb-4">Need Immediate Assistance?</h2>
+                <p class="text-muted mb-4">Our support team is available to help you resolve any issues or answer your questions promptly.</p>
+                
+                <div class="mb-4">
+                    <h5 class="mb-3"><i class="fas fa-phone text-primary-teal me-2"></i>Phone Support</h5>
+                    <p class="text-muted">Call us during business hours for immediate assistance:</p>
+                    <p class="h5">+255 777 675021</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h5 class="mb-3"><i class="fas fa-envelope text-primary-teal me-2"></i>Email Support</h5>
+                    <p class="text-muted">Send us an email and we'll respond within 24 hours:</p>
+                    <p class="h5">info@fush.co.tz</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body p-5">
+                        <h3 class="mb-4">Contact Support Team</h3>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Subject *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Description *</label>
+                                <textarea class="form-control" rows="4" required></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select">
+                                    <option>Low</option>
+                                    <option>Medium</option>
+                                    <option>High</option>
+                                    <option>Critical</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">
+                                Submit Support Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Support Hours -->
+<section class="py-5 bg-light-gray">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h3 class="mb-4">Support Hours</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-white mb-3">
+                            <div class="card-body p-4">
+                                <h5 class="text-primary-teal mb-3">Standard Support</h5>
+                                <p class="mb-2">Monday - Friday</p>
+                                <p class="fw-bold mb-0">9:00 AM - 6:00 PM PST</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-white mb-3">
+                            <div class="card-body p-4">
+                                <h5 class="text-warm-coral mb-3">Emergency Support</h5>
+                                <p class="mb-2">24/7 for critical issues</p>
+                                <p class="fw-bold mb-0">Available for premium plans</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

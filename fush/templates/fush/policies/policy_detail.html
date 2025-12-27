@@ -1,0 +1,149 @@
+{% extends 'fush/base.html' %}
+
+{% block title %}{{ policy.title }} - {{ company_name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center fade-in">
+                <span class="badge-teal mb-3">Legal</span>
+                <h1 class="display-5 fw-bold mb-4">{{ policy.title }}</h1>
+                <p class="lead mb-4">Last updated: {{ policy.last_updated|date:"14 Dec, 2025" }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Policy Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Navigation -->
+                <div class="card border-0 bg-light-gray mb-5">
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <a href="{% url 'policy_detail' 'privacy-policy' %}" 
+                                   class="btn btn-outline-primary w-100 {% if policy.slug == 'privacy-policy' %}active{% endif %}">
+                                    Privacy Policy
+                                </a>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{% url 'policy_detail' 'terms-of-service' %}" 
+                                   class="btn btn-outline-primary w-100 {% if policy.slug == 'terms-of-service' %}active{% endif %}">
+                                    Terms of Service
+                                </a>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{% url 'policy_detail' 'cookie-policy' %}" 
+                                   class="btn btn-outline-primary w-100 {% if policy.slug == 'cookie-policy' %}active{% endif %}">
+                                    Cookie Policy
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Policy Content -->
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body p-5">
+                        <!-- TOC -->
+                        <div class="mb-5">
+                            <h5 class="mb-3"><i class="fas fa-list text-primary-teal me-2"></i>Table of Contents</h5>
+                            <div class="list-group list-group-flush">
+                                <a href="#introduction" class="list-group-item list-group-item-action border-0">
+                                    1. Introduction
+                                </a>
+                                <a href="#information" class="list-group-item list-group-item-action border-0">
+                                    2. Information Collection
+                                </a>
+                                <a href="#usage" class="list-group-item list-group-item-action border-0">
+                                    3. Usage of Information
+                                </a>
+                                <a href="#security" class="list-group-item list-group-item-action border-0">
+                                    4. Data Security
+                                </a>
+                                <a href="#rights" class="list-group-item list-group-item-action border-0">
+                                    5. Your Rights
+                                </a>
+                                <a href="#changes" class="list-group-item list-group-item-action border-0">
+                                    6. Changes to Policy
+                                </a>
+                                <a href="#contact" class="list-group-item list-group-item-action border-0">
+                                    7. Contact Us
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="policy-content">
+                            {{ policy.content|safe }}
+                            
+                            <!-- Sample content if no policy exists -->
+                            {% if not policy.content %}
+                            <div id="introduction" class="mb-5">
+                                <h3 class="mb-4">1. Introduction</h3>
+                                <p>Welcome to FUSH Holding Companies. This Privacy Policy describes how we collect, use, and share your personal information when you visit or make a purchase from our website.</p>
+                            </div>
+                            
+                            <div id="information" class="mb-5">
+                                <h3 class="mb-4">2. Information We Collect</h3>
+                                <p>We collect information that you provide directly to us, such as when you create an account, make a purchase, or contact us for support.</p>
+                                <p>We also automatically collect certain information about your device, including information about your web browser, IP address, time zone, and some of the cookies that are installed on your device.</p>
+                            </div>
+                            
+                            <div id="usage" class="mb-5">
+                                <h3 class="mb-4">3. How We Use Your Information</h3>
+                                <p>We use the information we collect to:</p>
+                                <ul>
+                                    <li>Provide, maintain, and improve our services</li>
+                                    <li>Process transactions and send related information</li>
+                                    <li>Send administrative messages and respond to your comments</li>
+                                    <li>Monitor and analyze trends, usage, and activities</li>
+                                    <li>Detect, investigate, and prevent fraudulent transactions</li>
+                                </ul>
+                            </div>
+                            
+                            <div id="security" class="mb-5">
+                                <h3 class="mb-4">4. Data Security</h3>
+                                <p>We implement appropriate technical and organizational security measures designed to protect the security of any personal information we process.</p>
+                            </div>
+                            
+                            <div id="rights" class="mb-5">
+                                <h3 class="mb-4">5. Your Rights</h3>
+                                <p>Depending on your location, you may have certain rights regarding your personal information, such as the right to access, correct, or delete the personal information we hold about you.</p>
+                            </div>
+                            
+                            <div id="changes" class="mb-5">
+                                <h3 class="mb-4">6. Changes to This Policy</h3>
+                                <p>We may update this privacy policy from time to time to reflect changes to our practices or for other operational, legal, or regulatory reasons.</p>
+                            </div>
+                            
+                            <div id="contact" class="mb-5">
+                                <h3 class="mb-4">7. Contact Us</h3>
+                                <p>For more information about our privacy practices, if you have questions, or if you would like to make a complaint, please contact us by email at info@fush.co.tz or by mail using the details provided below:</p>
+                                <p>FUSH Holding Companies<br>
+                                123 Ferry <br>
+                                Kigamboni,Dar es salaam<br>
+                                Tanzania</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Last Updated -->
+                        <div class="mt-5 pt-4 border-top">
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-clock me-2"></i>
+                                This policy was last updated on {{ policy.last_updated|date:"14 Dec, 2025" }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

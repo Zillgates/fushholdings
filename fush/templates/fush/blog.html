@@ -1,0 +1,722 @@
+{% extends 'fush/base.html' %}
+
+{% block title %}Blog - {{ company_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --primary-teal: #0d9488;
+    --primary-teal-light: #2dd4bf;
+    --primary-teal-dark: #0f766e;
+    --warm-accent: #f59e0b;
+    --warm-accent-light: #fbbf24;
+    --dark-gray: #1f2937;
+    --light-gray: #f9fafb;
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hero Section Enhancements */
+.hero-section {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 0;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(45, 212, 191, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 50%);
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-50px, 50px) rotate(1deg); }
+}
+
+/* Badge Styles */
+.badge-teal, .badge-warm {
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: var(--transition-smooth);
+}
+
+.badge-teal {
+    background: linear-gradient(135deg, var(--primary-teal-light), var(--primary-teal));
+    color: white;
+    box-shadow: 0 4px 15px rgba(13, 148, 136, 0.2);
+}
+
+.badge-warm {
+    background: linear-gradient(135deg, var(--warm-accent-light), var(--warm-accent));
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+}
+
+/* Enhanced Card Design */
+.project-card {
+    background: white;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    position: relative;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-teal), var(--warm-accent));
+    transform: scaleX(0);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: left;
+}
+
+.project-card:hover::before {
+    transform: scaleX(1);
+}
+
+.project-card:hover {
+    transform: translateY(-12px) rotateX(2deg);
+    box-shadow: 
+        0 20px 40px rgba(13, 148, 136, 0.12),
+        0 8px 16px rgba(245, 158, 11, 0.08);
+}
+
+.card-img-top {
+    height: 240px;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Floating Animation */
+@keyframes floatUpDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+    animation: floatUpDown 3s infinite ease-in-out;
+}
+
+/* Search Enhancement */
+.form-control:focus {
+    border-color: var(--primary-teal-light);
+    box-shadow: 0 0 0 0.25rem rgba(13, 148, 136, 0.1);
+}
+
+/* Category Buttons */
+.btn-outline-primary {
+    border: 2px solid var(--primary-teal);
+    color: var(--primary-teal);
+    background: transparent;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-outline-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(13, 148, 136, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-outline-primary:hover::before {
+    left: 100%;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, var(--primary-teal-light), var(--primary-teal));
+    border-color: transparent;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Newsletter Section */
+.newsletter-section {
+    background: linear-gradient(135deg, var(--dark-gray) 0%, #111827 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.newsletter-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(45, 212, 191, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+    animation: rotate 30s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Pagination Enhancement */
+.pagination .page-link {
+    border: none;
+    color: var(--dark-gray);
+    padding: 0.75rem 1.25rem;
+    margin: 0 4px;
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+}
+
+.pagination .page-link:hover {
+    background: linear-gradient(135deg, var(--primary-teal-light), var(--primary-teal));
+    color: white;
+    transform: translateY(-2px);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, var(--primary-teal), var(--primary-teal-dark));
+    color: white;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+}
+
+/* Coming Soon Animation */
+.coming-soon-icon {
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--primary-teal), var(--warm-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Author Avatar */
+.author-avatar {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary-teal), var(--warm-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    transition: var(--transition-smooth);
+}
+
+.project-card:hover .author-avatar {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* View Count Animation */
+.view-count {
+    transition: var(--transition-smooth);
+}
+
+.project-card:hover .view-count {
+    color: var(--primary-teal) !important;
+}
+
+/* Loading Animation */
+.loading-placeholder {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 4rem 0;
+    }
+    
+    .project-card:hover {
+        transform: translateY(-8px);
+    }
+}
+
+/* Animation classes */
+.fade-up-active {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Enhanced Hero Section -->
+<section class="hero-section">
+    <div class="container position-relative">
+        <div class="row">
+            <div class="col-lg-10 col-xl-8 mx-auto text-center">
+                <div class="float-animation">
+                    <span class="badge-teal mb-3 d-inline-block">Insights & Updates</span>
+                </div>
+                <h1 class="display-5 fw-bold mb-4 animate-on-scroll" data-animation="fade-up">
+                    Technology Insights & Updates
+                </h1>
+                <p class="lead mb-4 animate-on-scroll" data-animation="fade-up" data-delay="100">
+                    Stay updated with the latest trends, insights, and best practices in technology, 
+                    AI, cybersecurity, and digital transformation.
+                </p>
+                <div class="mt-4 animate-on-scroll" data-animation="fade-up" data-delay="200">
+                    <a href="#blog-grid" class="btn btn-primary btn-lg px-5 py-3">
+                        Explore Articles <i class="fas fa-arrow-down ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative Elements -->
+        <div class="position-absolute top-0 end-0 mt-5 me-5 d-none d-lg-block">
+            <div class="floating-element" style="width: 100px; height: 100px; background: linear-gradient(135deg, rgba(13, 148, 136, 0.1), rgba(245, 158, 11, 0.05)); border-radius: 30px; transform: rotate(45deg);"></div>
+        </div>
+        <div class="position-absolute bottom-0 start-0 mb-5 ms-5 d-none d-lg-block">
+            <div class="floating-element" style="width: 80px; height: 80px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(13, 148, 136, 0.05)); border-radius: 20px;"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Grid -->
+<section id="blog-grid" class="py-5">
+    <div class="container">
+        <!-- Search and Filter Bar -->
+        <div class="row mb-5 animate-on-scroll" data-animation="fade-up">
+            <div class="col-lg-8 mb-4 mb-lg-0">
+                <h3 class="mb-2">Latest Articles</h3>
+                <p class="text-muted mb-0">
+                    <i class="fas fa-book me-2"></i>
+                    {{ page_obj.paginator.count }} articles published
+                </p>
+            </div>
+            <div class="col-lg-4">
+                <div class="input-group shadow-sm rounded-pill overflow-hidden">
+                    <span class="input-group-text bg-white border-0">
+                        <i class="fas fa-search text-muted"></i>
+                    </span>
+                    <input type="search" 
+                           class="form-control border-0 ps-0" 
+                           placeholder="Search articles, topics, or keywords..."
+                           id="blogSearch">
+                    <button class="btn btn-primary px-4" type="button">
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Articles Grid -->
+        <div class="row g-4" id="articlesContainer">
+            {% for post in posts %}
+            <div class="col-lg-4 col-md-6 animate-on-scroll" data-animation="fade-up" data-delay="{% widthratio forloop.counter 1 100 %}">
+                <div class="project-card h-100">
+                    <div class="position-relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             class="card-img-top" 
+                             alt="{{ post.title }}"
+                             loading="lazy">
+                        <span class="badge-warm position-absolute" style="top: 15px; left: 15px;">
+                            {{ post.category|default:"Tech" }}
+                        </span>
+                        <div class="position-absolute top-0 end-0 mt-3 me-3">
+                            <span class="bg-white rounded-pill px-3 py-1 text-primary small shadow-sm">
+                                <i class="fas fa-clock me-1"></i>{{ post.read_time|default:"5 min" }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title mb-3 fw-bold">{{ post.title }}</h5>
+                        <p class="card-text text-muted mb-4">{{ post.excerpt|truncatechars:140 }}</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="d-flex align-items-center">
+                                <div class="author-avatar rounded-circle me-3">
+                                    {{ post.author|make_list|first|upper }}
+                                </div>
+                                <div>
+                                    <div class="fw-medium">{{ post.author }}</div>
+                                    <div class="text-muted small">
+                                        <i class="fas fa-calendar-alt me-1"></i>
+                                        {{ post.published_date|date:"M d, Y" }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{% url 'blog_detail' post.slug %}" 
+                               class="btn btn-primary px-4 py-2 rounded-pill d-flex align-items-center">
+                                Read More
+                                <i class="fas fa-arrow-right ms-2 transition-transform"></i>
+                            </a>
+                            <span class="view-count text-muted small">
+                                <i class="fas fa-eye me-1"></i>
+                                {{ post.views }} views
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5 animate-on-scroll" data-animation="fade-up">
+                <div class="coming-soon-icon mb-4">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <h3 class="mb-3">Coming Soon</h3>
+                <p class="text-muted mb-4">We're preparing valuable content for you. Check back soon for insightful articles!</p>
+                <button class="btn btn-primary btn-lg px-5 py-3 subscribe-notify">
+                    <i class="fas fa-bell me-2"></i>Notify Me When Live
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="mt-5 animate-on-scroll" data-animation="fade-up">
+            <nav aria-label="Blog pagination">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link rounded-circle mx-1" 
+                           href="?page={{ page_obj.previous_page_number }}"
+                           aria-label="Previous">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                        <li class="page-item active">
+                            <span class="page-link rounded-circle mx-1">{{ num }}</span>
+                        </li>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                        <li class="page-item">
+                            <a class="page-link rounded-circle mx-1" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link rounded-circle mx-1" 
+                           href="?page={{ page_obj.next_page_number }}"
+                           aria-label="Next">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+        
+        <!-- Categories -->
+        <div class="mt-5 pt-5 border-top animate-on-scroll" data-animation="fade-up">
+            <div class="text-center mb-5">
+                <h4 class="mb-3">Browse by Category</h4>
+                <p class="text-muted">Explore articles by technology categories</p>
+            </div>
+            <div class="row g-3 justify-content-center">
+                {% for category in categories %}
+                <div class="col-md-2 col-4">
+                    <a href="?category={{ category.slug }}" 
+                       class="btn btn-outline-primary w-100 py-3 rounded-pill category-filter">
+                        <i class="fas fa-{{ category.icon|default:'code' }} me-2"></i>
+                        {{ category.name }}
+                    </a>
+                </div>
+                {% empty %}
+                <!-- Default categories if none provided -->
+                <div class="col-md-2 col-4">
+                    <a href="#" class="btn btn-outline-primary w-100 py-3 rounded-pill category-filter">
+                        <i class="fas fa-robot me-2"></i>AI & ML
+                    </a>
+                </div>
+                <div class="col-md-2 col-4">
+                    <a href="#" class="btn btn-outline-primary w-100 py-3 rounded-pill category-filter">
+                        <i class="fas fa-cloud me-2"></i>Cloud
+                    </a>
+                </div>
+                <div class="col-md-2 col-4">
+                    <a href="#" class="btn btn-outline-primary w-100 py-3 rounded-pill category-filter">
+                        <i class="fas fa-shield-alt me-2"></i>Security
+                    </a>
+                </div>
+                <div class="col-md-2 col-4">
+                    <a href="#" class="btn btn-outline-primary w-100 py-3 rounded-pill category-filter">
+                        <i class="fas fa-code me-2"></i>Web Dev
+                    </a>
+                </div>
+                <div class="col-md-2 col-4">
+                    <a href="#" class="btn btn-outline-primary w-100 py-3 rounded-pill category-filter">
+                        <i class="fas fa-mobile-alt me-2"></i>Mobile
+                    </a>
+                </div>
+                <div class="col-md-2 col-4">
+                    <a href="#" class="btn btn-outline-primary w-100 py-3 rounded-pill category-filter">
+                        <i class="fas fa-wifi me-2"></i>IoT
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section py-5">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-white mb-4 mb-lg-0 animate-on-scroll" data-animation="fade-right">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary-teal rounded-circle p-2 me-3">
+                        <i class="fas fa-envelope-open-text fa-lg"></i>
+                    </div>
+                    <h3 class="mb-0">Stay Updated</h3>
+                </div>
+                <p class="text-light mb-0">Subscribe to our newsletter for the latest technology insights, tutorials, and company updates delivered to your inbox.</p>
+            </div>
+            <div class="col-lg-6 animate-on-scroll" data-animation="fade-left">
+                <div class="bg-white rounded-3 p-4 shadow-lg">
+                    <form class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" 
+                                   class="form-control form-control-lg border-2 border-primary-teal" 
+                                   placeholder="Enter your email"
+                                   required>
+                            <button class="btn btn-primary btn-lg px-4" type="submit">
+                                Subscribe
+                            </button>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="privacyCheck" required>
+                            <label class="form-check-label small text-muted" for="privacyCheck">
+                                I agree to receive emails and accept the 
+                                <a href="#" class="text-primary-teal">privacy policy</a>
+                            </label>
+                        </div>
+                    </form>
+                    <p class="text-muted small mt-3 mb-0">
+                        <i class="fas fa-shield-alt me-1"></i>
+                        We respect your privacy. Unsubscribe at any time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Scroll animations
+    function animateOnScroll() {
+        const elements = document.querySelectorAll('.animate-on-scroll');
+        elements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+            
+            if (elementTop < window.innerHeight - elementVisible) {
+                const animation = element.getAttribute('data-animation');
+                const delay = element.getAttribute('data-delay') || 0;
+                
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                    if (animation === 'fade-up') {
+                        element.classList.add('fade-up-active');
+                    }
+                }, parseInt(delay));
+            }
+        });
+    }
+
+    // Initialize animation styles
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+    animatedElements.forEach(element => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(30px)';
+        element.style.transition = 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+    });
+
+    // Initial check
+    animateOnScroll();
+    window.addEventListener('scroll', animateOnScroll);
+
+    // Card hover effects
+    const cards = document.querySelectorAll('.project-card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            const arrow = this.querySelector('.fa-arrow-right');
+            if (arrow) {
+                arrow.style.transform = 'translateX(5px)';
+            }
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            const arrow = this.querySelector('.fa-arrow-right');
+            if (arrow) {
+                arrow.style.transform = 'translateX(0)';
+            }
+        });
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('blogSearch');
+    if (searchInput) {
+        let searchTimeout;
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                // Simulate search loading
+                const container = document.getElementById('articlesContainer');
+                container.innerHTML = `
+                    <div class="col-12">
+                        <div class="loading-placeholder rounded-3" style="height: 300px;"></div>
+                    </div>
+                `;
+                
+                // In real implementation, this would be an AJAX call
+                setTimeout(() => {
+                    // Simulate search results
+                    console.log('Searching for:', this.value);
+                }, 500);
+            }, 300);
+        });
+    }
+
+    // Newsletter form submission
+    const newsletterForm = document.querySelector('.newsletter-form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Subscribing...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Subscribed!';
+                submitBtn.classList.remove('btn-primary');
+                submitBtn.classList.add('btn-success');
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('btn-success');
+                    submitBtn.classList.add('btn-primary');
+                    newsletterForm.reset();
+                }, 2000);
+            }, 1500);
+        });
+    }
+
+    // Category filter animation
+    const categoryFilters = document.querySelectorAll('.category-filter');
+    categoryFilters.forEach(filter => {
+        filter.addEventListener('click', function(e) {
+            if (!this.href.includes('#')) {
+                e.preventDefault();
+                
+                // Add loading animation
+                const icon = this.querySelector('i');
+                const originalClass = icon.className;
+                icon.className = 'fas fa-spinner fa-spin me-2';
+                
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 300);
+            }
+        });
+    });
+
+    // Subscribe notification
+    const notifyBtn = document.querySelector('.subscribe-notify');
+    if (notifyBtn) {
+        notifyBtn.addEventListener('click', function() {
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Subscribing...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-bell me-2"></i>You\'ll be notified!';
+                this.classList.add('btn-success');
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                    this.classList.remove('btn-success');
+                }, 2000);
+            }, 1500);
+        });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId !== '#') {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+
+    // Add parallax effect to floating elements
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const floatingElements = document.querySelectorAll('.floating-element');
+        
+        floatingElements.forEach((element, index) => {
+            const speed = 0.05 * (index + 1);
+            const yPos = -(scrolled * speed);
+            element.style.transform = `translateY(${yPos}px)`;
+        });
+    });
+});
+</script>
+{% endblock %}

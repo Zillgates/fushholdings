@@ -1,0 +1,534 @@
+{% extends 'fush/base.html' %}
+
+{% block title %}Services - {{ company_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Services Page Custom Styles */
+    .hero-section {
+        padding: 8rem 0 6rem;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+    }
+    
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 10% 20%, rgba(13, 148, 136, 0.1) 0%, transparent 40%),
+            radial-gradient(circle at 90% 80%, rgba(249, 115, 22, 0.1) 0%, transparent 40%);
+        z-index: 1;
+    }
+    
+    .hero-section .container {
+        position: relative;
+        z-index: 2;
+    }
+    
+    /* Service Cards */
+    .service-card {
+        height: 100%;
+        padding: 2.5rem;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-lg);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+    }
+    
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(to right, var(--primary-teal), var(--warm-coral));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+    
+    .service-card:hover::before {
+        transform: scaleX(1);
+    }
+    
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-xl);
+        border-color: rgba(13, 148, 136, 0.1);
+    }
+    
+    .service-icon {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    
+    .service-icon i {
+        font-size: 3rem;
+        background: linear-gradient(135deg, var(--primary-teal), var(--teal-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transition: all 0.4s ease;
+    }
+    
+    .service-card:hover .service-icon i {
+        background: linear-gradient(135deg, var(--warm-coral), var(--coral-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transform: scale(1.1);
+    }
+    
+    /* Technology Stack Cards */
+    .tech-card {
+        height: 100%;
+        padding: 2rem;
+        background: white;
+        border-radius: var(--border-radius);
+        text-align: center;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+    }
+    
+    .tech-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary-teal), var(--warm-coral));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+    
+    .tech-card:hover::before {
+        transform: scaleX(1);
+    }
+    
+    .tech-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+        border-color: rgba(13, 148, 136, 0.1);
+    }
+    
+    .tech-card i {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        display: block;
+        transition: all 0.4s ease;
+    }
+    
+    .tech-card:hover i {
+        transform: scale(1.1);
+    }
+    
+    /* Process Steps */
+    .process-step {
+        position: relative;
+    }
+    
+    .process-step .rounded-circle {
+        transition: all 0.4s ease;
+        box-shadow: var(--shadow-md);
+    }
+    
+    .process-step:hover .rounded-circle {
+        transform: scale(1.1);
+        box-shadow: var(--shadow-lg);
+        background: linear-gradient(135deg, var(--warm-coral), var(--coral-light)) !important;
+    }
+    
+    /* CTA Section */
+    .cta-gradient {
+        background: linear-gradient(135deg, var(--primary-teal), var(--teal-dark));
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-gradient::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        animation: rotate 20s linear infinite;
+    }
+    
+    .cta-gradient .container {
+        position: relative;
+        z-index: 2;
+    }
+    
+    /* Animation */
+    .fade-in {
+        animation: fadeIn 1s ease-out;
+    }
+    .tech-category-card {
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-lg);
+        transition: all 0.4s ease;
+        border: 2px solid transparent;
+    }
+    
+    .tech-category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+        border-color: rgba(13, 148, 136, 0.1);
+    }
+    
+    .tech-category-card h4 {
+        position: relative;
+        padding-bottom: 10px;
+    }
+    
+    .tech-category-card h4::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(to right, var(--primary-teal), var(--warm-coral));
+        border-radius: 2px;
+    }
+    
+    .fab.fa-flutter {
+        background: linear-gradient(135deg, #02569B, #13B9FD);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 2rem;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes rotate {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 6rem 0 4rem;
+        }
+        
+        .service-card {
+            padding: 2rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-card {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .process-step {
+            margin-bottom: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center fade-in">
+                <span class="badge-teal mb-3">What We Offer</span>
+                <h1 class="display-5 fw-bold mb-4">Comprehensive Technology Solutions</h1>
+                <p class="lead mb-4">We provide end-to-end technology services designed to transform your business operations, enhance efficiency, and drive growth in the digital landscape.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="{{ service.icon|default:'fas fa-cogs' }}"></i>
+                    </div>
+                    <h4 class="mb-3">{{ service.title }}</h4>
+                    <p class="text-muted">{{ service.description }}</p>
+                    <div class="mt-3">
+                        <span class="badge-teal me-2">Consulting</span>
+                        <span class="badge-warm">Development</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="service-icon mx-auto mb-4">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Our Services</h3>
+                <p class="text-muted mb-4">We're currently updating our service offerings. Check back soon!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Service Process -->
+<section class="py-5 bg-light-gray">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-warm mb-3">Our Process</span>
+            <h2 class="section-title text-center">How We Work</h2>
+            <p class="text-muted">A systematic approach to delivering exceptional results</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="text-center p-4 process-step">
+                    <div class="rounded-circle bg-primary-teal text-white d-flex align-items-center justify-content-center mx-auto mb-4" 
+                         style="width: 80px; height: 80px;">
+                        <span class="display-6 fw-bold">1</span>
+                    </div>
+                    <h4 class="mb-3">Discovery</h4>
+                    <p class="text-muted small">We analyze your needs and define project goals</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-4 process-step">
+                    <div class="rounded-circle bg-primary-teal text-white d-flex align-items-center justify-content-center mx-auto mb-4" 
+                         style="width: 80px; height: 80px;">
+                        <span class="display-6 fw-bold">2</span>
+                    </div>
+                    <h4 class="mb-3">Planning</h4>
+                    <p class="text-muted small">We create a detailed roadmap and strategy</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-4 process-step">
+                    <div class="rounded-circle bg-primary-teal text-white d-flex align-items-center justify-content-center mx-auto mb-4" 
+                         style="width: 80px; height: 80px;">
+                        <span class="display-6 fw-bold">3</span>
+                    </div>
+                    <h4 class="mb-3">Execution</h4>
+                    <p class="text-muted small">We develop and implement the solution</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-4 process-step">
+                    <div class="rounded-circle bg-primary-teal text-white d-flex align-items-center justify-content-center mx-auto mb-4" 
+                         style="width: 80px; height: 80px;">
+                        <span class="display-6 fw-bold">4</span>
+                    </div>
+                    <h4 class="mb-3">Support</h4>
+                    <p class="text-muted small">We provide ongoing maintenance and support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Stack -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-teal mb-3">Technologies</span>
+            <h2 class="section-title text-center">Our Technology Stack</h2>
+            <p class="text-muted">We work with cutting-edge technologies to deliver robust solutions</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Web Development -->
+            <div class="col-md-4 mb-4">
+                <div class="tech-category-card p-4 h-100">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-globe fa-3x text-primary-teal mb-3"></i>
+                        <h4 class="mb-3">Web Development</h4>
+                    </div>
+                    <div class="row g-3 text-center">
+                        <div class="col-4">
+                            <i class="fab fa-python fa-2x text-primary-teal"></i>
+                            <p class="small mb-1 mt-2">Django</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fab fa-laravel fa-2x text-danger"></i>
+                            <p class="small mb-1 mt-2">Laravel</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fab fa-react fa-2x text-primary-teal"></i>
+                            <p class="small mb-1 mt-2">React</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fab fa-js-square fa-2x text-warm-coral"></i>
+                            <p class="small mb-1 mt-2">JavaScript</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fab fa-php fa-2x text-danger"></i>
+                            <p class="small mb-1 mt-2">PHP</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fab fa-vuejs fa-2x text-primary-teal"></i>
+                            <p class="small mb-1 mt-2">Vue.js</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Development -->
+            <div class="col-md-4 mb-4">
+                <div class="tech-category-card p-4 h-100">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-mobile-alt fa-3x text-warm-coral mb-3"></i>
+                        <h4 class="mb-3">Mobile Development</h4>
+                    </div>
+                    <div class="row g-3 text-center">
+                        <div class="col-6">
+                            <i class="fab fa-flutter fa-2x text-primary-teal"></i>
+                            <p class="small mb-1 mt-2">Flutter</p>
+                        </div>
+                        <div class="col-6">
+                            <i class="fab fa-react fa-2x text-primary-teal"></i>
+                            <p class="small mb-1 mt-2">React Native</p>
+                        </div>
+                        <div class="col-6">
+                            <i class="fab fa-android fa-2x text-warm-coral"></i>
+                            <p class="small mb-1 mt-2">Android</p>
+                        </div>
+                        <div class="col-6">
+                            <i class="fab fa-apple fa-2x text-dark"></i>
+                            <p class="small mb-1 mt-2">iOS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI/ML & Data Science -->
+            <div class="col-md-4 mb-4">
+                <div class="tech-category-card p-4 h-100">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-robot fa-3x text-primary-teal mb-3"></i>
+                        <h4 class="mb-3">AI/ML & Data Science</h4>
+                    </div>
+                    <div class="row g-3 text-center">
+                        <div class="col-4">
+                            <i class="fas fa-brain fa-2x text-warm-coral"></i>
+                            <p class="small mb-1 mt-2">TensorFlow</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fas fa-project-diagram fa-2x text-primary-teal"></i>
+                            <p class="small mb-1 mt-2">PyTorch</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fas fa-chart-bar fa-2x text-warm-coral"></i>
+                            <p class="small mb-1 mt-2">Pandas</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fas fa-chart-line fa-2x text-primary-teal"></i>
+                            <p class="small mb-1 mt-2">NumPy</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fas fa-database fa-2x text-warm-coral"></i>
+                            <p class="small mb-1 mt-2">PostgreSQL</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fas fa-cloud fa-2x text-primary-teal"></i>
+                            <p class="small mb-1 mt-2">AWS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 cta-gradient">
+    <div class="container">
+        <div class="row align-items-center text-center text-lg-start">
+            <div class="col-lg-8 text-white mb-4 mb-lg-0">
+                <h2 class="mb-3">Need a Custom Solution?</h2>
+                <p class="mb-0">Let's discuss how we can tailor our services to meet your specific requirements.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{% url 'contact' %}" class="btn btn-light btn-lg">
+                    <i class="fas fa-comments me-2"></i>Get Free Consultation
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add animations to service cards when they come into view
+    const serviceObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animation = 'fadeIn 0.8s ease-out';
+                serviceObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    // Observe all service cards
+    document.querySelectorAll('.service-card').forEach(card => {
+        serviceObserver.observe(card);
+    });
+    
+    // Observe all tech cards
+    document.querySelectorAll('.tech-card').forEach(card => {
+        serviceObserver.observe(card);
+    });
+    
+    // Process step hover effects
+    document.querySelectorAll('.process-step').forEach(step => {
+        step.addEventListener('mouseenter', function() {
+            const circle = this.querySelector('.rounded-circle');
+            if (circle) {
+                circle.style.transform = 'scale(1.1)';
+            }
+        });
+        
+        step.addEventListener('mouseleave', function() {
+            const circle = this.querySelector('.rounded-circle');
+            if (circle) {
+                circle.style.transform = 'scale(1)';
+            }
+        });
+    });
+</script>
+{% endblock %}

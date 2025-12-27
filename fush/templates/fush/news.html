@@ -1,0 +1,168 @@
+{% extends 'fush/base.html' %}
+
+{% block title %}News - {{ company_name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center fade-in">
+                <span class="badge-teal mb-3">Latest Updates</span>
+                <h1 class="display-5 fw-bold mb-4">Company News & Updates</h1>
+                <p class="lead mb-4">Stay informed about our latest achievements, partnerships, and industry recognition. Discover how we're shaping the future of technology.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- News Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <h3 class="mb-0">Latest News</h3>
+                <p class="text-muted mb-0">Stay updated with our journey</p>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex gap-2 justify-content-md-end">
+                    <button class="btn btn-outline-primary active">All</button>
+                    <button class="btn btn-outline-primary">Announcements</button>
+                    <button class="btn btn-outline-primary">Achievements</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for news_item in news_list %}
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-5">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                 class="img-fluid rounded-start h-100" 
+                                 alt="{{ news_item.title }}"
+                                 style="object-fit: cover;">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body p-4">
+                                <span class="badge-teal mb-2">{{ news_item.date|date:"M d, Y" }}</span>
+                                <h5 class="card-title mb-3">{{ news_item.title }}</h5>
+                                <p class="card-text text-muted mb-4">{{ news_item.content|truncatechars:150 }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    {% if news_item.source %}
+                                    <span class="text-muted small">
+                                        <i class="fas fa-newspaper me-1"></i>
+                                        {{ news_item.source }}
+                                    </span>
+                                    {% endif %}
+                                    {% if news_item.link %}
+                                    <a href="{{ news_item.link }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        Read More
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="service-icon mx-auto mb-4">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <h3>Latest News</h3>
+                <p class="text-muted mb-4">We're preparing exciting news and updates. Stay tuned for announcements!</p>
+                <a href="#" class="btn btn-primary">
+                    <i class="fas fa-bell me-2"></i>Get Notified
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="mt-5">
+            <nav aria-label="News pagination">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    {% for num in page_obj.paginator.page_range %}
+                    <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endfor %}
+                    
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Press Releases -->
+<section class="py-5 bg-light-gray">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-warm mb-3">Media Resources</span>
+            <h2 class="section-title text-center">Press Releases</h2>
+            <p class="text-muted">Official announcements and media resources</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 bg-white shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <span class="badge-teal mb-2">March 15, 2024</span>
+                        <h5 class="card-title mb-3">FUSH Named Top Technology Innovator 2024</h5>
+                        <p class="card-text text-muted">Recognized for outstanding contributions to AI and cloud computing solutions.</p>
+                        <a href="#" class="text-primary-teal text-decoration-none">
+                            Download Press Release <i class="fas fa-download ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card border-0 bg-white shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <span class="badge-teal mb-2">February 28, 2024</span>
+                        <h5 class="card-title mb-3">Strategic Partnership with GlobalTech Announced</h5>
+                        <p class="card-text text-muted">New collaboration to deliver enhanced cybersecurity solutions worldwide.</p>
+                        <a href="#" class="text-primary-teal text-decoration-none">
+                            Download Press Release <i class="fas fa-download ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card border-0 bg-white shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <span class="badge-teal mb-2">January 10, 2024</span>
+                        <h5 class="card-title mb-3">Expansion into European Market</h5>
+                        <p class="card-text text-muted">Opening new offices in London and Berlin to serve European clients.</p>
+                        <a href="#" class="text-primary-teal text-decoration-none">
+                            Download Press Release <i class="fas fa-download ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,807 @@
+{% extends 'fush/base.html' %}
+{% load static %}
+
+{% block title %}Home - {{ company_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Custom styles for homepage */
+    .hero-section {
+        padding: 8rem 0 6rem;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f8fafc 0%, #ffffff 30%, #f0fdfa 100%);
+    }
+    
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(135deg, transparent 0%, rgba(13, 148, 136, 0.05) 100%);
+        clip-path: polygon(100% 0, 0% 100%, 100% 100%);
+        z-index: 1;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .hero-image-container {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .hero-image-container::before {
+        content: '';
+        position: absolute;
+        top: -20px;
+        left: -20px;
+        right: 20px;
+        bottom: 20px;
+        background: linear-gradient(135deg, var(--primary-teal), var(--warm-coral));
+        border-radius: var(--border-radius);
+        z-index: -1;
+        transform: rotate(3deg);
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .hero-stats {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 2px solid rgba(13, 148, 136, 0.1);
+    }
+    
+    .stat-item {
+        text-align: center;
+        position: relative;
+        padding: 1rem;
+    }
+    
+    .stat-item::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 1px;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent, var(--primary-teal), transparent);
+    }
+    
+    .stat-item:last-child::after {
+        display: none;
+    }
+    
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary-teal), var(--warm-coral));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    
+    .services-section {
+        padding: 6rem 0;
+        background: linear-gradient(to bottom, #ffffff, #f8fafc);
+    }
+    
+    .service-card {
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .service-card .service-icon {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .service-card:hover .service-icon {
+        transform: translateY(-10px) rotate(15deg) scale(1.1);
+        background: var(--gradient-coral);
+        box-shadow: 0 15px 30px rgba(249, 115, 22, 0.3);
+    }
+    
+    .service-card .card-hover-effect {
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.6s ease;
+    }
+    
+    .service-card:hover .card-hover-effect {
+        left: 100%;
+    }
+    
+    .projects-section {
+        padding: 6rem 0;
+        background: white;
+        position: relative;
+    }
+    
+    .projects-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--primary-teal), transparent);
+    }
+    
+    .project-card {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+    }
+    
+    .project-card img {
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .project-card:hover img {
+        transform: scale(1.1);
+    }
+    
+    .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to top, rgba(13, 148, 136, 0.9), transparent);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        display: flex;
+        align-items: flex-end;
+        padding: 2rem;
+    }
+    
+    .project-card:hover .project-overlay {
+        opacity: 1;
+    }
+    
+    .testimonials-section {
+        padding: 6rem 0;
+        background: linear-gradient(135deg, #f8fafc, #ffffff);
+        position: relative;
+    }
+    
+    .testimonial-card {
+        position: relative;
+        padding: 2.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .testimonial-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .client-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 3px solid var(--primary-teal);
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .testimonial-card:hover .client-avatar {
+        transform: scale(1.1);
+        border-color: var(--warm-coral);
+    }
+    
+    .quote-icon {
+        position: absolute;
+        top: -20px;
+        right: 20px;
+        font-size: 5rem;
+        color: rgba(13, 148, 136, 0.1);
+        font-family: serif;
+    }
+
+      .hero-image {
+        max-width: 100%;
+        height: auto;
+        transition: transform 0.3s ease;
+    }
+    
+    .hero-image:hover {
+        transform: scale(1.02);
+    }
+    
+    .hero-image-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+    }
+    
+    .cta-section {
+        padding: 6rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, var(--primary-teal), var(--teal-dark));
+        z-index: 1;
+    }
+    
+    .cta-section::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        animation: rotate 20s linear infinite;
+        z-index: 2;
+    }
+    
+    .cta-content {
+        position: relative;
+        z-index: 3;
+    }
+    
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    /* Counter animation */
+    .counter {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary-teal), var(--warm-coral));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 6rem 0 4rem;
+        }
+        
+        .hero-image-container::before {
+            display: none;
+        }
+        
+        .stat-item::after {
+            display: none;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+        }
+        
+        .service-card, .project-card, .testimonial-card {
+            margin-bottom: 1.5rem;
+        }
+    }
+    
+    /* Animation delays */
+    .animate-delay-1 { animation-delay: 0.1s; }
+    .animate-delay-2 { animation-delay: 0.2s; }
+    .animate-delay-3 { animation-delay: 0.3s; }
+    .animate-delay-4 { animation-delay: 0.4s; }
+    .animate-delay-5 { animation-delay: 0.5s; }
+    
+    /* Typing effect */
+    .typing-container {
+        display: inline-block;
+        position: relative;
+    }
+    
+    .typing-text {
+        border-right: 3px solid var(--primary-teal);
+        white-space: nowrap;
+        overflow: hidden;
+        animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+    }
+    
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+    
+    @keyframes blink-caret {
+        from, to { border-color: transparent }
+        50% { border-color: var(--primary-teal) }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content fade-in">
+                <span class="badge-teal mb-3 animate__animated animate__fadeInDown">Innovating Since 2024</span>
+                <h1 class="display-4 fw-bold mb-4 animate__animated animate__fadeInUp">
+                    Transform Your Business with 
+                    <span class="text-primary-teal typing-container">
+                        <span class="typing-text" data-text="Cutting-Edge Technology">Cutting-Edge Technology</span>
+                    </span>
+                </h1>
+                <p class="lead mb-4 animate__animated animate__fadeInUp animate-delay-1">
+                    We deliver innovative technology solutions that drive growth, enhance efficiency, 
+                    and transform businesses for the digital future.
+                </p>
+                <div class="d-flex flex-wrap gap-3 animate__animated animate__fadeInUp animate-delay-2">
+                    <a href="{% url 'services' %}" class="btn btn-primary pulse">
+                        <i class="fas fa-rocket me-2"></i>Explore Services
+                    </a>
+                    <a href="{% url 'contact' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-calendar-check me-2"></i>Contact Us
+                    </a>
+                </div>
+                <div class="hero-stats animate__animated animate__fadeInUp animate-delay-3">
+                    <div class="row">
+                        <div class="col-4 stat-item">
+                            <span class="counter" data-target="250">250</span>
+                            <p class="text-muted mb-0">Projects Completed</p>
+                        </div>
+                        <div class="col-4 stat-item">
+                            <span class="counter" data-target="98">98</span>
+                            <p class="text-muted mb-0">Client Satisfaction</p>
+                        </div>
+                        <div class="col-4 stat-item">
+                            <span class="counter" data-target="50">50</span>
+                            <p class="text-muted mb-0">Team Experts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 hero-image-container animate__animated animate__fadeInRight">
+                <div class="position-relative">
+                     <picture>
+        <!-- Try local static image first -->
+        <source srcset="{% static 'images/zill.webp' %}" type="image/webp">
+        <!-- Fallback to Unsplash if local fails -->
+        <img src="{% static 'images/zill.webp' %}" 
+             alt="Technology Innovation" 
+             class="img-fluid rounded-3 shadow-lg hero-image"
+             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"
+             loading="lazy">
+    </picture>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Preview -->
+<section class="services-section" id="services-preview">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-warm mb-3 animate__animated animate__fadeInDown">Our Expertise</span>
+            <h2 class="section-title text-center animate__animated animate__fadeInUp">
+                Technology Services
+            </h2>
+            
+        </div>
+        <div class="row g-4">
+            {% for service in services|slice:":6" %}
+            <div class="col-md-4 animate__animated" data-animate="fadeInUp">
+                <div class="service-card p-4 h-100">
+                    <div class="card-hover-effect"></div>
+                    <div class="service-icon">
+                        <i class="{{ service.icon|default:'fas fa-cogs' }}"></i>
+                    </div>
+                    <h4 class="mb-3">{{ service.title }}</h4>
+                    <p class="text-muted">{{ service.description|truncatechars:120 }}</p>
+                    <a href="#" class="text-primary-teal fw-medium text-decoration-none d-flex align-items-center">
+                        Learn More <i class="fas fa-arrow-right ms-2 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="card border-0 bg-light-gray p-5">
+                    <i class="fas fa-cogs fa-4x text-primary-teal mb-4 opacity-50"></i>
+                    <h4 class="mb-3">Our Services</h4>
+                    <p class="text-muted">We're currently updating our service offerings. Check back soon!</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5 animate__animated animate__fadeInUp animate-delay-3">
+            <a href="{% url 'services' %}" class="btn btn-warm btn-lg">
+                <i class="fas fa-layer-group me-2"></i>View All Services
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects -->
+<section class="projects-section" id="featured-projects">
+    <div class="container">
+        <div class="text-center mb-5">
+            
+            <h2 class="section-title text-center animate__animated animate__fadeInUp">
+                Featured Projects
+            </h2>
+            <p class="text-muted animate__animated animate__fadeInUp animate-delay-1">
+                Discover how we've transformed businesses with technology
+            </p>
+        </div>
+        <div class="row g-4">
+            {% for project in projects|slice:":3" %}
+            <div class="col-lg-4 animate__animated" data-animate="fadeInUp">
+                <div class="project-card h-100">
+                    <div class="position-relative overflow-hidden rounded-3">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             class="card-img-top" 
+                             alt="{{ project.title }}"
+                             data-src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                             loading="lazy"
+                             style="height: 250px; object-fit: cover;">
+                        <div class="project-overlay">
+                            <div class="text-white">
+                                <h5 class="mb-2">{{ project.title|truncatechars:30 }}</h5>
+                                <p class="small mb-0 opacity-90">{{ project.description|truncatechars:80 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title mb-0 flex-grow-1 me-3">{{ project.title }}</h5>
+                            <span class="badge-teal flex-shrink-0">{{ project.technologies|truncatechars:15 }}</span>
+                        </div>
+                        <p class="card-text text-muted mb-3">{{ project.description|truncatechars:100 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span class="text-muted">
+                                <i class="fas fa-calendar-alt me-1"></i>
+                                {{ project.completion_date|date:"M Y" }}
+                            </span>
+                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                View Case Study <i class="fas fa-external-link-alt ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="card border-0 bg-light-gray p-5">
+                    <i class="fas fa-project-diagram fa-4x text-primary-teal mb-4 opacity-50"></i>
+                    <h4 class="mb-3">Our Projects</h4>
+                    <p class="text-muted">We're currently updating our portfolio. Check back soon for our latest work!</p>
+                    <a href="{% url 'contact' %}" class="btn btn-primary mt-3">
+                        <i class="fas fa-plus me-2"></i>Start Your Project
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if projects|length > 3 %}
+        <div class="text-center mt-5 animate__animated animate__fadeInUp animate-delay-3">
+            <a href="{% url 'projects' %}" class="btn btn-outline-primary btn-lg">
+                <i class="fas fa-eye me-2"></i>View All Projects
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section" id="testimonials">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-warm mb-3 animate__animated animate__fadeInDown">Client Love</span>
+            <h2 class="section-title text-center animate__animated animate__fadeInUp">
+                What Our Clients Say
+            </h2>
+            <p class="text-muted animate__animated animate__fadeInUp animate-delay-1">
+                Trusted by businesses worldwide
+            </p>
+        </div>
+        <div class="row g-4">
+            {% for testimonial in testimonials|slice:":3" %}
+            <div class="col-md-4 animate__animated" data-animate="fadeInUp">
+                <div class="testimonial-card p-4 h-100">
+                    <div class="quote-icon">"</div>
+                    <div class="rating-stars mb-3">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= testimonial.rating %}
+                                <i class="fas fa-star"></i>
+                            {% else %}
+                                <i class="far fa-star"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <p class="mb-4">"{{ testimonial.content|truncatechars:150 }}"</p>
+                    <div class="d-flex align-items-center mt-4">
+                        <div class="flex-shrink-0 me-3">
+                            {% if testimonial.avatar %}
+                            <div class="client-avatar">
+                                <img src="{{ testimonial.avatar.url }}" 
+                                     class="img-fluid"
+                                     alt="{{ testimonial.client_name }}"
+                                     loading="lazy">
+                            </div>
+                            {% else %}
+                            <div class="client-avatar bg-primary-teal text-white d-flex align-items-center justify-content-center">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1 fw-bold">{{ testimonial.client_name }}</h6>
+                            <small class="text-muted d-block">{{ testimonial.client_position }}</small>
+                            <small class="text-primary-teal">{{ testimonial.company }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="card border-0 bg-light-gray p-5">
+                    <i class="fas fa-star fa-4x text-warm-coral mb-4 opacity-50"></i>
+                    <h4 class="mb-3">Client Testimonials</h4>
+                    <p class="text-muted">We're collecting feedback from our amazing clients. Check back soon!</p>
+                    <a href="{% url 'contact' %}" class="btn btn-warm mt-3">
+                        <i class="fas fa-comment-alt me-2"></i>Share Your Experience
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section" id="cta">
+    <div class="container">
+        <div class="row align-items-center text-center text-lg-start">
+            <div class="col-lg-8 text-white mb-4 mb-lg-0 cta-content">
+                <h2 class="mb-3 animate__animated animate__fadeInLeft">
+                    Ready to Transform Your Business?
+                </h2>
+                <p class="mb-4 lead opacity-90 animate__animated animate__fadeInLeft animate-delay-1">
+                    Let's discuss how we can help you achieve your technology goals and take your business to the next level.
+                </p>
+                <div class="d-flex flex-wrap gap-3 animate__animated animate__fadeInLeft animate-delay-2">
+                    <a href="tel:+15551234567" class="btn btn-light">
+                        <i class="fas fa-phone me-2"></i>Call Now
+                    </a>
+                    <a href="mailto:info@fushholding.com" class="btn btn-outline-light">
+                        <i class="fas fa-envelope me-2"></i>Email Us
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-lg-end cta-content">
+                <a href="{% url 'contact' %}" class="btn btn-warm btn-lg animate__animated animate__pulse animate__infinite">
+                    <i class="fas fa-paper-plane me-2"></i>Start Project
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Counter Animation
+    function animateCounter() {
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // The lower the slower
+        
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = parseInt(counter.getAttribute('data-target')) || parseInt(counter.textContent);
+                const count = parseInt(counter.textContent.replace(/[^0-9]/g, ''));
+                const increment = Math.ceil(target / speed);
+                
+                if (count < target) {
+                    counter.textContent = count + increment;
+                    setTimeout(updateCount, 10);
+                } else {
+                    counter.textContent = target + (counter.textContent.includes('%') ? '%' : '') + 
+                                         (counter.textContent.includes('+') ? '+' : '');
+                }
+            };
+            
+            updateCount();
+        });
+    }
+    
+    // Initialize counter when in viewport
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter();
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    document.querySelectorAll('.counter').forEach(counter => {
+        counterObserver.observe(counter);
+    });
+    
+    // Scroll animations for cards
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const animation = entry.target.getAttribute('data-animate') || 'fadeInUp';
+                entry.target.classList.add('animate__animated', `animate__${animation}`);
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    });
+    
+    document.querySelectorAll('[data-animate]').forEach(card => {
+        cardObserver.observe(card);
+    });
+    
+    // Typing animation
+    function initTypingAnimation() {
+        const typingElement = document.querySelector('.typing-text');
+        if (!typingElement) return;
+        
+        const text = typingElement.getAttribute('data-text') || 'Cutting-Edge Technology';
+        let index = 0;
+        let isDeleting = false;
+        let isCompleted = false;
+        
+        function type() {
+            const currentText = typingElement.textContent;
+            
+            if (!isDeleting && index < text.length) {
+                // Typing
+                typingElement.textContent = text.substring(0, index + 1);
+                index++;
+                setTimeout(type, 100);
+            } else if (isDeleting && index > 0) {
+                // Deleting
+                typingElement.textContent = text.substring(0, index - 1);
+                index--;
+                setTimeout(type, 50);
+            } else {
+                // Switch mode
+                isDeleting = !isDeleting;
+                if (!isDeleting && index === 0) {
+                    // Completed one cycle, wait before starting again
+                    isCompleted = true;
+                    setTimeout(() => {
+                        isCompleted = false;
+                        type();
+                    }, 2000);
+                } else if (!isCompleted) {
+                    setTimeout(type, 500);
+                }
+            }
+        }
+        
+        // Start typing animation
+        setTimeout(type, 1000);
+    }
+    
+    // Initialize typing animation when page loads
+    document.addEventListener('DOMContentLoaded', initTypingAnimation);
+    
+    // Parallax effect for hero section
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const heroSection = document.querySelector('.hero-section');
+        
+        if (heroSection) {
+            const parallaxValue = scrolled * 0.5;
+            heroSection.style.backgroundPositionY = `${parallaxValue}px`;
+        }
+    });
+    
+    // Hover effects for service cards
+    document.querySelectorAll('.service-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            const icon = this.querySelector('.service-icon i');
+            if (icon) {
+                icon.style.transform = 'rotate(360deg)';
+                icon.style.transition = 'transform 0.6s ease';
+            }
+            
+            const arrow = this.querySelector('.fa-arrow-right');
+            if (arrow) {
+                arrow.style.transform = 'translateX(5px)';
+            }
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            const icon = this.querySelector('.service-icon i');
+            if (icon) {
+                icon.style.transform = 'rotate(0deg)';
+            }
+            
+            const arrow = this.querySelector('.fa-arrow-right');
+            if (arrow) {
+                arrow.style.transform = 'translateX(0)';
+            }
+        });
+    });
+    
+    // Smooth scroll to sections
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+    
+    // Project card interaction
+    document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const link = this.querySelector('a');
+            if (link) {
+                link.click();
+            }
+        });
+        
+        // Add keyboard navigation
+        card.setAttribute('tabindex', '0');
+        card.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const link = this.querySelector('a');
+                if (link) {
+                    link.click();
+                }
+            }
+        });
+    });
+    
+    // Auto-rotate testimonials (if more than 3)
+    function autoRotateTestimonials() {
+        const testimonials = document.querySelectorAll('.testimonial-card');
+        if (testimonials.length > 3) {
+            let currentIndex = 0;
+            
+            setInterval(() => {
+                testimonials.forEach(testimonial => {
+                    testimonial.style.opacity = '0.5';
+                    testimonial.style.transform = 'scale(0.95)';
+                });
+                
+                testimonials[currentIndex].style.opacity = '1';
+                testimonials[currentIndex].style.transform = 'scale(1)';
+                
+                currentIndex = (currentIndex + 1) % testimonials.length;
+            }, 5000);
+        }
+    }
+    
+    // Initialize auto-rotation
+    setTimeout(autoRotateTestimonials, 3000);
+</script>
+{% endblock %}

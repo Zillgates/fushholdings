@@ -1,0 +1,1307 @@
+{% extends 'fush/base.html' %}
+
+{% block title %}Contact Us - {{ company_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Custom styles for contact page */
+    .contact-hero {
+        padding: 8rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 50%, #e0f2fe 100%);
+    }
+    
+    .contact-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 30%, rgba(13, 148, 136, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(249, 115, 22, 0.1) 0%, transparent 50%);
+        z-index: 1;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .contact-section {
+        padding: 4rem 0 6rem;
+        position: relative;
+    }
+    
+    /* Contact Form Styling */
+    .contact-form-container {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .form-card {
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-xl);
+        border: none;
+        overflow: hidden;
+        position: relative;
+        background: white;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .form-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 50px rgba(13, 148, 136, 0.15);
+    }
+    
+    .form-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(to right, var(--primary-teal), var(--warm-coral));
+    }
+    
+    .form-header {
+        padding: 2.5rem 2.5rem 1.5rem;
+        background: linear-gradient(135deg, #f8fafc, #ffffff);
+        border-bottom: 1px solid rgba(13, 148, 136, 0.1);
+    }
+    
+    .form-body {
+        padding: 1.5rem 2.5rem 2.5rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--dark-gray);
+        display: flex;
+        align-items: center;
+    }
+    
+    .required::after {
+        content: '*';
+        color: #ef4444;
+        margin-left: 4px;
+    }
+    
+    .form-control, .form-select {
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 0.875rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: white;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary-teal);
+        box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .form-control.success {
+        border-color: #10b981;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310b981'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1.5rem;
+    }
+    
+    .form-control.error {
+        border-color: #ef4444;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ef4444'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1.5rem;
+    }
+    
+    .error-message {
+        color: #ef4444;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        display: none;
+    }
+    
+    .form-text {
+        font-size: 0.875rem;
+        color: #6b7280;
+        margin-top: 0.25rem;
+    }
+    
+    /* Form Icons */
+    .input-with-icon {
+        position: relative;
+    }
+    
+    .input-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--primary-teal);
+        font-size: 1.1rem;
+        pointer-events: none;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus + .input-icon {
+        color: var(--warm-coral);
+        transform: translateY(-50%) scale(1.1);
+    }
+    
+    .input-with-icon .form-control {
+        padding-left: 3rem;
+    }
+    
+    /* Checkbox Styling */
+    .form-check {
+        margin-bottom: 0.75rem;
+    }
+    
+    .form-check-input {
+        width: 1.2rem;
+        height: 1.2rem;
+        margin-top: 0.2rem;
+        border: 2px solid #d1d5db;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .form-check-input:checked {
+        background-color: var(--primary-teal);
+        border-color: var(--primary-teal);
+    }
+    
+    .form-check-input:focus {
+        box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+    }
+    
+    .form-check-label {
+        margin-left: 0.5rem;
+        cursor: pointer;
+        user-select: none;
+    }
+    
+    /* Submit Button */
+    .submit-btn {
+        position: relative;
+        overflow: hidden;
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 12px;
+        transition: all 0.4s ease;
+        border: none;
+        background: linear-gradient(135deg, var(--primary-teal), var(--teal-light));
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(13, 148, 136, 0.3);
+        background: linear-gradient(135deg, var(--teal-dark), var(--primary-teal));
+    }
+    
+    .submit-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    .submit-btn .btn-spinner {
+        display: none;
+        animation: spin 1s linear infinite;
+    }
+    
+    .submit-btn.sending .btn-text {
+        display: none;
+    }
+    
+    .submit-btn.sending .btn-spinner {
+        display: inline-block;
+    }
+    
+    /* Contact Info Styling */
+    .contact-info-container {
+        height: 100%;
+    }
+    
+    .info-card {
+        background: white;
+        border-radius: var(--border-radius);
+        padding: 2.5rem;
+        box-shadow: var(--shadow-lg);
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.4s ease;
+    }
+    
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .info-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary-teal), var(--warm-coral));
+    }
+    
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid rgba(13, 148, 136, 0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .contact-item:hover {
+        transform: translateX(10px);
+    }
+    
+    .contact-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+    
+    .contact-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary-teal), var(--teal-light));
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1.5rem;
+        flex-shrink: 0;
+        color: white;
+        font-size: 1.5rem;
+        transition: all 0.4s ease;
+    }
+    
+    .contact-item:hover .contact-icon {
+        transform: rotate(15deg) scale(1.1);
+        background: linear-gradient(135deg, var(--warm-coral), var(--coral-light));
+    }
+    
+    .contact-details {
+        flex: 1;
+    }
+    
+    .contact-details h5 {
+        margin-bottom: 0.5rem;
+        color: var(--dark-gray);
+    }
+    
+    .contact-details p {
+        margin-bottom: 0;
+        color: #6b7280;
+        line-height: 1.6;
+    }
+    
+    /* Social Links */
+    .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 2rem;
+    }
+    
+    .social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        background: #f3f4f6;
+        border-radius: 10px;
+        color: var(--dark-gray);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .social-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s ease;
+    }
+    
+    .social-link:hover::before {
+        left: 100%;
+    }
+    
+    .social-link:hover {
+        transform: translateY(-3px);
+        color: white;
+    }
+    
+    .social-link.twitter:hover {
+        background: #1da1f2;
+    }
+    
+    .social-link.linkedin:hover {
+        background: #0077b5;
+    }
+    
+    .social-link.github:hover {
+        background: #333;
+    }
+    
+    /* Map Section */
+    .map-section {
+        padding: 0;
+        position: relative;
+    }
+    
+    .map-container {
+        position: relative;
+        height: 500px;
+        overflow: hidden;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-xl);
+        margin: 2rem 0;
+    }
+    
+    .map-overlay {
+        position: absolute;
+        bottom: 2rem;
+        left: 2rem;
+        right: 2rem;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-lg);
+        z-index: 10;
+        max-width: 400px;
+    }
+    
+    .map-overlay h5 {
+        margin-bottom: 1rem;
+        color: var(--primary-teal);
+    }
+    
+    /* Success Message */
+    .success-message {
+        position: fixed;
+        top: 100px;
+        right: 2rem;
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-xl);
+        z-index: 9999;
+        transform: translateX(400px);
+        transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        max-width: 400px;
+        border-left: 5px solid #10b981;
+    }
+    
+    .success-message.show {
+        transform: translateX(0);
+    }
+    
+    .success-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #10b981, #34d399);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-size: 1.5rem;
+    }
+    
+    .map-section {
+        padding: 6rem 0;
+        background: linear-gradient(to bottom, #f8fafc, #ffffff);
+    }
+    
+    .map-container {
+        position: relative;
+        height: 500px;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-xl);
+        margin-bottom: 2rem;
+    }
+    
+    .map-container iframe {
+        border: none;
+    }
+    
+    .map-overlay {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: white;
+        padding: 1.5rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-lg);
+        max-width: 300px;
+        z-index: 10;
+    }
+    
+    .map-overlay h5 {
+        color: var(--dark-gray);
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+    
+    .map-overlay p {
+        font-size: 0.9rem;
+        color: var(--dark-gray);
+        margin-bottom: 0.5rem;
+    }
+    
+    .map-overlay strong {
+        color: var(--primary-teal);
+        font-weight: 600;
+    }
+    
+    .location-info {
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    
+    .location-info:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .location-info i {
+        transition: all 0.3s ease;
+    }
+    
+    .location-info:hover i {
+        transform: scale(1.1);
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+        .contact-hero {
+            padding: 6rem 0 3rem;
+        }
+        
+        .contact-section {
+            padding: 3rem 0 4rem;
+        }
+        
+        .form-header, .form-body {
+            padding: 2rem;
+        }
+        
+        .info-card {
+            margin-top: 2rem;
+            padding: 2rem;
+        }
+        
+        .map-container {
+            height: 400px;
+            margin: 1rem 0;
+        }
+        
+        .map-overlay {
+            position: relative;
+            bottom: auto;
+            left: auto;
+            right: auto;
+            margin: 1rem;
+            max-width: 100%;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .contact-hero {
+            padding: 5rem 0 2rem;
+        }
+        
+        .contact-item {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .contact-icon {
+            margin-right: 0;
+            margin-bottom: 1rem;
+        }
+        
+        .form-header, .form-body {
+            padding: 1.5rem;
+        }
+        
+        .submit-btn {
+            width: 100%;
+        }
+        
+        .success-message {
+            left: 1rem;
+            right: 1rem;
+            max-width: none;
+        }
+    }
+    
+    /* Animations */
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    .float-animation {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .pulse-animation {
+        animation: pulse 2s ease-in-out infinite;
+    }
+     @media (max-width: 768px) {
+        .map-section {
+            padding: 4rem 0;
+        }
+        
+        .map-container {
+            height: 400px;
+        }
+        
+        .map-overlay {
+            position: relative;
+            top: 0;
+            left: 0;
+            max-width: 100%;
+            margin-top: -1px;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="contact-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto text-center hero-content animate__animated animate__fadeInDown">
+                <span class="badge-teal mb-3">Get in Touch</span>
+                <h1 class="display-4 fw-bold mb-4">
+                    Let's Build Something <span class="text-primary-teal">Amazing</span> Together
+                </h1>
+                <p class="lead mb-4">
+                    Have a project in mind? Need technical consultation? Reach out to us and 
+                    let's discuss how we can help transform your business with technology.
+                </p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center">
+                    <a href="#contact-form" class="btn btn-primary">
+                        <i class="fas fa-envelope me-2"></i>Send Message
+                    </a>
+                    <a href="tel:+15551234567" class="btn btn-outline-primary">
+                        <i class="fas fa-phone me-2"></i>Call Now
+                    </a>
+                    <a href="#contact-info" class="btn btn-outline-primary">
+                        <i class="fas fa-map-marker-alt me-2"></i>Visit Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form & Info -->
+<section class="contact-section" id="contact-form">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Form -->
+            <div class="col-lg-7 contact-form-container animate__animated" data-animate="fadeInLeft">
+                <div class="form-card">
+                    <div class="form-header">
+                        <h3 class="mb-2">
+                            <i class="fas fa-paper-plane text-primary-teal me-2"></i>
+                            Send us a message
+                        </h3>
+                        <p class="text-muted mb-0">
+                            Fill out the form below and our team will get back to you within 24 hours.
+                        </p>
+                    </div>
+                    
+                    <div class="form-body">
+                        {% if messages %}
+<div class="alert-messages mb-4">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {% if message.tags == 'success' %}
+            <i class="fas fa-check-circle me-2"></i>
+        {% elif message.tags == 'error' %}
+            <i class="fas fa-exclamation-triangle me-2"></i>
+        {% elif message.tags == 'warning' %}
+            <i class="fas fa-exclamation-circle me-2"></i>
+        {% elif message.tags == 'info' %}
+            <i class="fas fa-info-circle me-2"></i>
+        {% else %}
+            <i class="fas fa-bell me-2"></i>
+        {% endif %}
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+                        
+                        <form method="post" action="{% url 'contact' %}" id="contactForm" novalidate>
+                            {% csrf_token %}
+                            
+                            <!-- Name & Phone -->
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="name" class="form-label required">
+                                            <i class="fas fa-user me-2"></i>Full Name
+                                        </label>
+                                        <div class="input-with-icon">
+                                            <input type="text" class="form-control" id="name" name="name" required 
+                                                   placeholder="John Doe">
+                                            <span class="input-icon"><i class="fas fa-user"></i></span>
+                                        </div>
+                                        <div class="error-message" id="nameError">Please enter your full name</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="phone" class="form-label">
+                                            <i class="fas fa-phone me-2"></i>Phone Number
+                                        </label>
+                                        <div class="input-with-icon">
+                                            <input type="tel" class="form-control" id="phone" name="phone" 
+                                                   placeholder="(123) 456-7890">
+                                            <span class="input-icon"><i class="fas fa-phone"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Email & Company -->
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="email" class="form-label required">
+                                            <i class="fas fa-envelope me-2"></i>Email Address
+                                        </label>
+                                        <div class="input-with-icon">
+                                            <input type="email" class="form-control" id="email" name="email" required 
+                                                   placeholder="john@example.com">
+                                            <span class="input-icon"><i class="fas fa-envelope"></i></span>
+                                        </div>
+                                        <div class="error-message" id="emailError">Please enter a valid email address</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="company" class="form-label">
+                                            <i class="fas fa-building me-2"></i>Company
+                                        </label>
+                                        <div class="input-with-icon">
+                                            <input type="text" class="form-control" id="company" name="company" 
+                                                   placeholder="Your Company Inc.">
+                                            <span class="input-icon"><i class="fas fa-building"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Subject Type & Priority -->
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="subject_type" class="form-label required">
+                                            <i class="fas fa-tag me-2"></i>Subject Type
+                                        </label>
+                                        <select class="form-select" id="subject_type" name="subject_type" required>
+                                            <option value="" selected disabled>Select inquiry type</option>
+                                            <option value="general">General Inquiry</option>
+                                            <option value="sales">Sales & Pricing</option>
+                                            <option value="support">Technical Support</option>
+                                            <option value="partnership">Partnership</option>
+                                            <option value="careers">Careers</option>
+                                            <option value="feedback">Feedback</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                        <div class="error-message" id="subjectTypeError">Please select a subject type</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="priority" class="form-label">
+                                            <i class="fas fa-flag me-2"></i>Priority Level
+                                        </label>
+                                        <select class="form-select" id="priority" name="priority">
+                                            <option value="normal">Normal</option>
+                                            <option value="urgent">Urgent</option>
+                                            <option value="high">High</option>
+                                            <option value="low">Low</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Subject -->
+                            <div class="form-group">
+                                <label for="subject" class="form-label required">
+                                    <i class="fas fa-heading me-2"></i>Subject
+                                </label>
+                                <input type="text" class="form-control" id="subject" name="subject" required 
+                                       placeholder="Brief summary of your inquiry">
+                                <div class="form-text">Please provide a clear subject for your message</div>
+                                <div class="error-message" id="subjectError">Please enter a subject</div>
+                            </div>
+                            
+                            <!-- Message -->
+                            <div class="form-group">
+                                <label for="message" class="form-label required">
+                                    <i class="fas fa-comment-dots me-2"></i>Message
+                                </label>
+                                <textarea class="form-control" id="message" name="message" rows="5" required 
+                                          placeholder="Please provide detailed information about your inquiry..."></textarea>
+                                <div class="form-text">Maximum 2000 characters</div>
+                                <div class="error-message" id="messageError">Please enter your message</div>
+                            </div>
+                            
+                            <!-- Service Interest -->
+                            <div class="form-group">
+                                <label for="service_interest" class="form-label">
+                                    <i class="fas fa-cogs me-2"></i>Service Interest
+                                </label>
+                                <select class="form-select" id="service_interest" name="service_interest" multiple size="4">
+                                    <option value="ai_ml">🤖 AI & Machine Learning</option>
+                                    <option value="cloud">☁️ Cloud Solutions</option>
+                                    <option value="cybersecurity">🛡️ Cybersecurity</option>
+                                    <option value="iot">📡 IoT Development</option>
+                                    <option value="blockchain">⛓️ Blockchain Technology</option>
+                                    <option value="web_dev">🌐 Web Development</option>
+                                    <option value="mobile">📱 Mobile Apps</option>
+                                    <option value="consulting">💼 IT Consulting</option>
+                                </select>
+                                <div class="form-text">Hold Ctrl/Cmd to select multiple options</div>
+                            </div>
+                            
+                            <!-- Checkboxes -->
+                            <div class="form-group">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter" checked>
+                                    <label class="form-check-label" for="newsletter">
+                                        <i class="fas fa-newspaper me-2"></i>
+                                        Subscribe to our newsletter for updates and insights
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="marketing" name="marketing">
+                                    <label class="form-check-label" for="marketing">
+                                        <i class="fas fa-bullhorn me-2"></i>
+                                        I agree to receive marketing communications
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="form-group mt-4">
+                                <button type="submit" class="submit-btn pulse-animation" id="submitBtn">
+                                    <span class="btn-text">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </span>
+                                    <span class="btn-spinner">
+                                        <i class="fas fa-spinner"></i>
+                                    </span>
+                                </button>
+                                <p class="text-muted small mt-3 mb-0 text-center">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    * Required fields. We typically respond within 24-48 hours.
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="col-lg-5 contact-info-container animate__animated" data-animate="fadeInRight" id="contact-info">
+                <div class="info-card float-animation">
+                    <h3 class="mb-4">
+                        <i class="fas fa-info-circle text-primary-teal me-2"></i>
+                        Contact Information
+                    </h3>
+                    <p class="text-muted mb-4">
+                        We're here to help and answer any questions you might have. 
+                        Our team is ready to assist you with your technology needs.
+                    </p>
+                    
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Our Office</h5>
+                                <p class="mb-0">
+                                    123 Ferry<br>
+                                    Kigamboni, Dar es salaam<br>
+                                    Tanzania
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Phone Number</h5>
+                                <p class="mb-0">
+                                    <a href="tel:+255777675021" class="text-decoration-none text-dark">
+                                        +255 777 675 021
+                                    </a><br>
+                                    Mon-Sund: 24Hrs
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Email Address</h5>
+                                <p class="mb-0">
+                                    <a href="mailto:info@fush.co.tz" class="text-decoration-none text-dark">
+                                        info@fush.co.tz
+                                    </a><br>
+                                    
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Business Hours</h5>
+                                <p class="mb-0">
+                                    Monday - Friday: 9AM - 6PM<br>
+                                    Saturday: 10AM - 4PM<br>
+                                    Sunday: Closed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5 class="mb-3">Follow Us</h5>
+                        <div class="social-links">
+                            <a href="#" class="social-link twitter" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link linkedin" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-link github" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="TikTok">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="map-section">
+    <div class="container">
+        <div class="map-container animate__animated" data-animate="fadeInUp">
+            <!-- Exact coordinates for Kigamboni Ferry, Dar es Salaam -->
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15842.676503558058!2d39.2758823!3d-6.8147429!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4b160d45c0d9%3A0x215592b4b2e5d5a1!2sKigamboni%20Ferry%20Terminal!5e0!3m2!1sen!2stz!4v1645838369932!5m2!1sen!2stz" 
+                style="border:0; width: 100%; height: 100%;" 
+                allowfullscreen="" 
+                loading="lazy"
+                title="FUSH Holding Companies - Kigamboni Ferry Location"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            
+            <div class="map-overlay">
+                <h5>
+                    <i class="fas fa-map-marker-alt text-primary-teal me-2"></i>
+                    Visit Our Headquarters
+                </h5>
+                <p class="mb-2">
+                    <strong>Address:</strong> Kigamboni Ferry, Dar es Salaam, Tanzania
+                </p>
+                <p class="mb-2">
+                    <strong>Landmark:</strong> Near Kigamboni Ferry Terminal
+                </p>
+                <p class="mb-2">
+                    <strong>Coordinates:</strong> -6.814743, 39.275882
+                </p>
+                <p class="mb-2">
+                    <strong>Region:</strong> Kigamboni District, Dar es Salaam
+                </p>
+                
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Kigamboni+Ferry+Terminal,+Dar+es+Salaam,+Tanzania&destination_place_id=ChIJM4OCAvHdZxgRMgyXrwYHwaY" 
+                   target="_blank" 
+                   class="btn btn-sm btn-primary mt-3">
+                    <i class="fas fa-directions me-2"></i>Get Directions
+                </a>
+            </div>
+        </div>
+        
+        <!-- Additional Location Info -->
+        <div class="row mt-5">
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <div class="location-info p-4 rounded-3 bg-light">
+                    <i class="fas fa-ferry fa-3x text-primary-teal mb-3"></i>
+                    <h6 class="fw-bold mb-2">Kigamboni Ferry Access</h6>
+                    <p class="small text-muted mb-0">
+                        Easily accessible via the Kigamboni Ferry from Dar es Salaam city center
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <div class="location-info p-4 rounded-3 bg-light">
+                    <i class="fas fa-clock fa-3x text-warm-coral mb-3"></i>
+                    <h6 class="fw-bold mb-2">Ferry Schedule</h6>
+                    <p class="small text-muted mb-0">
+                        Ferries operate daily from 5:00 AM to 12:00 AM
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="location-info p-4 rounded-3 bg-light">
+                    <i class="fas fa-car fa-3x text-primary-teal mb-3"></i>
+                    <h6 class="fw-bold mb-2">Transport Options</h6>
+                    <p class="small text-muted mb-0">
+                        Accessible by ferry, daladala (bus), boda-boda (motorcycle), and private vehicles
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Success Message (Hidden by default) -->
+<div class="success-message" id="successMessage">
+    <div class="success-icon">
+        <i class="fas fa-check"></i>
+    </div>
+    <h5 class="text-center mb-2">Message Sent Successfully!</h5>
+    <p class="text-muted text-center mb-3">
+        Thank you for contacting us. We'll get back to you within 24 hours.
+    </p>
+    <button class="btn btn-sm btn-outline-primary w-100" onclick="hideSuccessMessage()">
+        OK
+    </button>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialize animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const animation = entry.target.getAttribute('data-animate');
+                entry.target.classList.add('animate__animated', animation);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+    
+    // Phone number formatting
+    const phoneInput = document.getElementById('phone');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                if (value.length <= 3) {
+                    value = '(' + value;
+                } else if (value.length <= 6) {
+                    value = '(' + value.substring(0, 3) + ') ' + value.substring(3);
+                } else {
+                    value = '(' + value.substring(0, 3) + ') ' + value.substring(3, 6) + '-' + value.substring(6, 10);
+                }
+            }
+            
+            e.target.value = value;
+        });
+    }
+    
+    // Subject auto-generation
+    const subjectTypeSelect = document.getElementById('subject_type');
+    const subjectInput = document.getElementById('subject');
+    
+    if (subjectTypeSelect && subjectInput) {
+        subjectTypeSelect.addEventListener('change', function() {
+            if (!subjectInput.value.trim()) {
+                const selectedOption = this.options[this.selectedIndex];
+                subjectInput.value = `${selectedOption.text} Inquiry`;
+            }
+        });
+    }
+    
+    // Form validation
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    if (contactForm && submitBtn) {
+        // Real-time validation
+        const validateField = (field, errorId, validator) => {
+            const value = field.value.trim();
+            const errorElement = document.getElementById(errorId);
+            
+            if (!validator(value)) {
+                field.classList.remove('success');
+                field.classList.add('error');
+                errorElement.style.display = 'block';
+                return false;
+            } else {
+                field.classList.remove('error');
+                field.classList.add('success');
+                errorElement.style.display = 'none';
+                return true;
+            }
+        };
+        
+        // Validators
+        const validators = {
+            name: (value) => value.length >= 2,
+            email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+            subject: (value) => value.length >= 5,
+            message: (value) => value.length >= 10,
+            subject_type: (value) => value !== ''
+        };
+        
+        // Add input event listeners for real-time validation
+        ['name', 'email', 'subject', 'message'].forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.addEventListener('input', () => {
+                    validateField(field, `${fieldId}Error`, validators[fieldId]);
+                });
+                
+                field.addEventListener('blur', () => {
+                    validateField(field, `${fieldId}Error`, validators[fieldId]);
+                });
+            }
+        });
+        
+        if (subjectTypeSelect) {
+            subjectTypeSelect.addEventListener('change', () => {
+                validateField(subjectTypeSelect, 'subjectTypeError', validators.subject_type);
+            });
+        }
+        
+        // Form submission
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate all fields
+            let isValid = true;
+            
+            ['name', 'email', 'subject', 'message', 'subject_type'].forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field && !validateField(field, `${fieldId}Error`, validators[fieldId])) {
+                    isValid = false;
+                }
+            });
+            
+            if (!isValid) {
+                // Scroll to first error
+                const firstError = document.querySelector('.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstError.focus();
+                }
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.classList.add('sending');
+            submitBtn.disabled = true;
+            
+            // Simulate form submission (in real app, this would be AJAX)
+            setTimeout(() => {
+                // Show success message
+                showSuccessMessage();
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Reset validation states
+                document.querySelectorAll('.form-control.success, .form-control.error').forEach(el => {
+                    el.classList.remove('success', 'error');
+                });
+                
+                // Reset button
+                submitBtn.classList.remove('sending');
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+    }
+    
+    // Success message functions
+    function showSuccessMessage() {
+        const successMessage = document.getElementById('successMessage');
+        successMessage.classList.add('show');
+        
+        // Auto-hide after 8 seconds
+        setTimeout(() => {
+            hideSuccessMessage();
+        }, 8000);
+    }
+    
+    function hideSuccessMessage() {
+        const successMessage = document.getElementById('successMessage');
+        successMessage.classList.remove('show');
+    }
+    
+    // Character counter for message
+    const messageInput = document.getElementById('message');
+    if (messageInput) {
+        const maxLength = 2000;
+        
+        messageInput.addEventListener('input', function() {
+            const length = this.value.length;
+            const counter = this.nextElementSibling;
+            
+            if (counter && counter.classList.contains('form-text')) {
+                counter.textContent = `${length}/${maxLength} characters`;
+                
+                if (length > maxLength * 0.9) {
+                    counter.style.color = '#ef4444';
+                } else if (length > maxLength * 0.75) {
+                    counter.style.color = '#f59e0b';
+                } else {
+                    counter.style.color = '#6b7280';
+                }
+            }
+        });
+    }
+    
+    // Service interest enhancement
+    const serviceInterestSelect = document.getElementById('service_interest');
+    if (serviceInterestSelect) {
+        // Make it more user-friendly
+        serviceInterestSelect.style.height = 'auto';
+        serviceInterestSelect.style.minHeight = '120px';
+        
+        // Add visual feedback for selections
+        serviceInterestSelect.addEventListener('change', function() {
+            const selectedCount = Array.from(this.selectedOptions).length;
+            const label = document.querySelector('label[for="service_interest"]');
+            
+            if (label && selectedCount > 0) {
+                const originalText = label.textContent.replace(/\(\d+ selected\)/, '');
+                label.textContent = `${originalText} (${selectedCount} selected)`;
+            }
+        });
+    }
+    
+    // Smooth scroll to form
+    document.querySelectorAll('a[href="#contact-form"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.getElementById('contact-form');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Focus on first input
+                setTimeout(() => {
+                    const firstInput = target.querySelector('input, textarea, select');
+                    if (firstInput) firstInput.focus();
+                }, 500);
+            }
+        });
+    });
+    
+    // Map interaction
+    const mapIframe = document.querySelector('.map-container iframe');
+    if (mapIframe) {
+        mapIframe.addEventListener('load', function() {
+            // Add loading animation
+            this.style.opacity = '0';
+            setTimeout(() => {
+                this.style.transition = 'opacity 0.5s ease';
+                this.style.opacity = '1';
+            }, 100);
+        });
+    }
+    
+    // Contact item hover effects
+    document.querySelectorAll('.contact-item').forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            const icon = this.querySelector('.contact-icon i');
+            if (icon) {
+                icon.style.transform = 'scale(1.2)';
+                icon.style.transition = 'transform 0.3s ease';
+            }
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            const icon = this.querySelector('.contact-icon i');
+            if (icon) {
+                icon.style.transform = 'scale(1)';
+            }
+        });
+    });
+</script>
+{% endblock %}

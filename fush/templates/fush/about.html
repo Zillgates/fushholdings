@@ -1,0 +1,1415 @@
+{% extends 'fush/base.html' %}
+{% load static %}
+
+{% block title %}About Us - {{ company_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Custom styles for about page */
+    .about-hero {
+        padding: 8rem 0 6rem;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 50%, #e0f2fe 100%);
+    }
+    
+    .about-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 10% 20%, rgba(13, 148, 136, 0.1) 0%, transparent 40%),
+            radial-gradient(circle at 90% 80%, rgba(249, 115, 22, 0.1) 0%, transparent 40%);
+        z-index: 1;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .hero-image-container {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .hero-image-frame {
+        position: relative;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-xl);
+        transform: perspective(1000px) rotateY(-10deg);
+        transition: transform 0.6s ease;
+    }
+    
+    .hero-image-frame:hover {
+        transform: perspective(1000px) rotateY(0deg);
+    }
+    
+    .hero-image-frame::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+        background: linear-gradient(135deg, var(--primary-teal), var(--warm-coral));
+        z-index: -1;
+        border-radius: calc(var(--border-radius) + 10px);
+        opacity: 0.3;
+        filter: blur(20px);
+        animation: pulse-glow 4s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-glow {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 0.5; }
+    }
+    
+    /* Mission & Vision */
+    .mission-vision-section {
+        padding: 6rem 0;
+        background: white;
+        position: relative;
+    }
+    
+    .mission-vision-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--primary-teal), transparent);
+    }
+    
+    .mission-card, .vision-card {
+        height: 100%;
+        position: relative;
+        padding: 3rem 2.5rem;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .mission-card {
+        background: linear-gradient(135deg, var(--warm-coral), var(--coral-light));
+        color: white;
+    }
+    
+    .vision-card {
+        background: linear-gradient(135deg, var(--primary-teal), var(--teal-light));
+        color: white;
+    }
+    
+    .mission-card::before, .vision-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.6s ease;
+    }
+    
+    .mission-card:hover::before, .vision-card:hover::before {
+        left: 100%;
+    }
+    
+    .mission-card:hover, .vision-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .mission-icon, .vision-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2rem;
+        font-size: 2.5rem;
+        transition: all 0.4s ease;
+    }
+    
+    .mission-card:hover .mission-icon, .vision-card:hover .vision-icon {
+        transform: rotate(360deg) scale(1.1);
+        background: rgba(255, 255, 255, 0.3);
+    }
+    
+    /* Values Section */
+    .values-section {
+        padding: 6rem 0;
+        background: linear-gradient(to bottom, #f8fafc, #ffffff);
+        position: relative;
+    }
+    
+    .value-card {
+        height: 100%;
+        padding: 2.5rem;
+        background: white;
+        border-radius: var(--border-radius);
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+    }
+    
+    .value-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(to right, var(--primary-teal), var(--warm-coral));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+    
+    .value-card:hover::before {
+        transform: scaleX(1);
+    }
+    
+    .value-card:hover {
+        transform: translateY(-15px);
+        box-shadow: var(--shadow-xl);
+        border-color: rgba(13, 148, 136, 0.1);
+    }
+    
+    .value-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 2rem;
+        background: linear-gradient(135deg, var(--primary-teal), var(--teal-light));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: white;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .value-icon::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transform: rotate(45deg);
+        transition: transform 0.6s ease;
+    }
+    
+    .value-card:hover .value-icon {
+        transform: scale(1.1);
+        background: linear-gradient(135deg, var(--warm-coral), var(--coral-light));
+    }
+    
+    .value-card:hover .value-icon::after {
+        transform: rotate(225deg);
+    }
+    
+    .value-icon.warm-bg {
+        background: linear-gradient(135deg, var(--warm-coral), var(--coral-light));
+    }
+    
+    .value-card:hover .value-icon.warm-bg {
+        background: linear-gradient(135deg, var(--primary-teal), var(--teal-light));
+    }
+    
+    /* Team Section */
+    .team-section {
+        padding: 6rem 0;
+        background: white;
+        position: relative;
+    }
+    
+    .team-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--primary-teal), transparent);
+    }
+    
+    .team-member {
+        text-align: center;
+        padding: 2rem;
+        transition: all 0.4s ease;
+        position: relative;
+    }
+    
+    .team-member:hover {
+        transform: translateY(-10px);
+    }
+    
+    .member-avatar {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto 1.5rem;
+        position: relative;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid transparent;
+        transition: all 0.4s ease;
+    }
+    
+    .member-avatar::before {
+        content: '';
+        position: absolute;
+        top: -4px;
+        left: -4px;
+        right: -4px;
+        bottom: -4px;
+        background: linear-gradient(135deg, var(--primary-teal), var(--warm-coral));
+        border-radius: 50%;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+    
+    .team-member:hover .member-avatar::before {
+        opacity: 1;
+    }
+    
+    .team-member:hover .member-avatar {
+        transform: scale(1.05);
+        border-color: transparent;
+    }
+    
+    .member-info {
+        padding-top: 1.5rem;
+    }
+    
+    .member-social {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+    }
+    
+    .team-member:hover .member-social {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--light-gray);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--dark-gray);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+        background: var(--primary-teal);
+        color: white;
+        transform: translateY(-3px);
+    }
+    
+    /* Stats Section */
+    .stats-section {
+        padding: 6rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stats-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, var(--dark-gray), #1f2937);
+        z-index: 1;
+    }
+    
+    .stats-section::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        animation: rotate 30s linear infinite;
+        z-index: 2;
+    }
+    
+    .stats-content {
+        position: relative;
+        z-index: 3;
+    }
+    
+    .stat-item {
+        text-align: center;
+        padding: 2rem;
+        position: relative;
+    }
+    
+    .stat-item::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 1px;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent, var(--teal-light), transparent);
+    }
+    
+    .stat-item:last-child::after {
+        display: none;
+    }
+    
+    .stat-number {
+        font-size: 4rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--teal-light), var(--coral-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        display: block;
+        position: relative;
+    }
+    
+    .stat-number::after {
+        content: '+';
+        position: absolute;
+        right: -25px;
+        top: 0;
+        font-size: 3rem;
+        opacity: 0.7;
+    }
+    
+    .stat-item:nth-child(2) .stat-number::after {
+        content: '%';
+    }
+    
+    .stat-label {
+        color: var(--teal-light);
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    /* Timeline */
+    .timeline-section {
+        padding: 6rem 0;
+        background: linear-gradient(to bottom, #ffffff, #f8fafc);
+    }
+    
+    .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(to bottom, transparent, var(--primary-teal), transparent);
+        transform: translateX(-50%);
+    }
+    
+    .timeline-item {
+        position: relative;
+        margin-bottom: 4rem;
+        width: 50%;
+        padding: 0 3rem;
+    }
+    
+    .timeline-item:nth-child(odd) {
+        left: 0;
+    }
+    
+    .timeline-item:nth-child(even) {
+        left: 50%;
+    }
+    
+    .timeline-content {
+        padding: 2rem;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        transition: all 0.4s ease;
+    }
+    
+    .timeline-content:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .timeline-year {
+        position: absolute;
+        top: -20px;
+        background: var(--primary-teal);
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-year {
+        right: -20px;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-year {
+        left: -20px;
+    }
+    
+    .timeline-dot {
+        position: absolute;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        background: var(--warm-coral);
+        border-radius: 50%;
+        border: 4px solid white;
+        transform: translateY(-50%);
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-dot {
+        right: -10px;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-dot {
+        left: -10px;
+    }
+
+    /* Team Member Read More Button */
+.read-more-btn {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+}
+
+.read-more-btn:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+}
+
+.read-more-btn:hover i {
+    transform: translateX(3px);
+}
+
+.read-more-btn i {
+    transition: transform 0.3s ease;
+}
+
+/* Modal Styles */
+.member-modal-avatar {
+    height: 100%;
+    min-height: 400px;
+    overflow: hidden;
+}
+
+.modal-content {
+    border: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-teal), var(--teal-light));
+    color: white;
+    border: none;
+    padding: 1.5rem 2rem;
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+/* Skills tags */
+.skill-tag {
+    background: linear-gradient(135deg, var(--primary-teal), var(--teal-light));
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+/* Contact info */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.contact-item i {
+    color: var(--primary-teal);
+    width: 20px;
+}
+
+.whatsapp-btn {
+        background: linear-gradient(135deg, #25D366, #128C7E);
+        border: none;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .whatsapp-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        background: linear-gradient(135deg, #25D366, #25D366);
+    }
+    
+    .whatsapp-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.6s ease;
+    }
+    
+    .whatsapp-btn:hover::before {
+        left: 100%;
+    }
+    
+    .whatsapp-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    
+
+/* Responsive adjustments for modal */
+@media (max-width: 768px) {
+    .member-modal-avatar {
+        min-height: 250px;
+        height: 250px;
+    }
+    
+    .modal-dialog {
+        margin: 1rem;
+    }
+}
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+        .timeline::before {
+            left: 30px;
+        }
+        
+        .timeline-item {
+            width: 100%;
+            left: 0 !important;
+            padding-left: 70px;
+            padding-right: 0;
+        }
+        
+        .timeline-year {
+            left: 0 !important;
+            right: auto !important;
+        }
+        
+        .timeline-dot {
+            left: 21px !important;
+            right: auto !important;
+        }
+        
+        .stat-item::after {
+            display: none;
+        }
+        
+        .hero-image-frame {
+            transform: perspective(1000px) rotateY(0deg);
+            margin-top: 3rem;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .about-hero {
+            padding: 6rem 0 4rem;
+        }
+        
+        .mission-card, .vision-card {
+            padding: 2rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .value-card, .team-member {
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+        }
+        
+        .member-avatar {
+            width: 150px;
+            height: 150px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="about-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content animate__animated animate__fadeInLeft">
+                <span class="badge-teal mb-3">Our Story</span>
+                <h1 class="display-4 fw-bold mb-4">
+                    Pioneering <span class="text-primary-teal">Technology Solutions</span> Since 2024
+                </h1>
+                <p class="lead mb-4">
+                    At FUSH Holding Companies, we're dedicated to transforming businesses through 
+                    innovative technology solutions that drive growth, enhance efficiency, and 
+                    create sustainable competitive advantages in the digital era.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'contact' %}" class="btn btn-primary">
+                        <i class="fas fa-handshake me-2"></i>Get in Touch
+                    </a>
+                    <a href="{% url 'projects' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-eye me-2"></i>View Our Work
+                    </a>
+                </div>
+                <div class="mt-5 d-flex align-items-center">
+                    <div class="me-4">
+                        <i class="fas fa-check-circle fa-2x text-primary-teal"></i>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="col-lg-6 hero-image-container animate__animated animate__fadeInRight">
+                <div class="hero-image-frame">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Our Team" 
+                         class="img-fluid"
+                         data-src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                         loading="lazy">
+                    <div class="position-absolute bottom-0 start-0 w-100 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                        <h5 class="text-white mb-1">Our Global Team</h5>
+                        <p class="text-white/80 small mb-0">50+ experts across 3 continents</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="mission-vision-section" id="mission-vision">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6 animate__animated" data-animate="fadeInUp">
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h2 class="mb-4">Our Vision</h2>
+                    <p class="mb-4">
+                        Empowering a connected world through innovative digital and IoT solutions that shape a smarter and sustainable future
+                    </p>
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <i class="fas fa-rocket fa-2x opacity-75"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-1">Driving Digital Transformation</h6>
+                            <p class="opacity-90 small mb-0">Helping businesses adapt and thrive</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 animate__animated" data-animate="fadeInUp" data-delay="200">
+                <div class="vision-card">
+                    <div class="vision-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h2 class="mb-4">Our Mission</h2>
+                    <p class="mb-4">
+                        Design and develop innovative digital and IoT solutions that simplify life,enhance connectivity across industries and communities, and deliver sustainable smart technologies that inspire progress and innovation
+                    </p>
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <i class="fas fa-globe fa-2x opacity-75"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-1">Global Technology Leadership</h6>
+                            <p class="opacity-90 small mb-0">Expanding across 15+ countries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section" id="journey">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-teal mb-3">Our Journey</span>
+            <h2 class="section-title text-center">Milestones & Achievements</h2>
+            <p class="text-muted">A timeline of our growth and accomplishments</p>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2024</div>
+                <div class="timeline-content animate__animated" data-animate="fadeInRight">
+                    <h4 class="mb-3">Company Founded</h4>
+                    <p class="text-muted mb-0">
+                        Started with a vision to empower a connected world through innovative digital and IoT solutions that shape a smarter and sustainable future
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">June 2024</div>
+                <div class="timeline-content animate__animated" data-animate="fadeInLeft">
+                    <h4 class="mb-3">First Sales Management System</h4>
+                    <p class="text-muted mb-0">
+                        A simple digital tool that helps businesses record,manage and track all sales,customers and payments successfully
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">July 2025</div>
+                <div class="timeline-content animate__animated" data-animate="fadeInRight">
+                    <h4 class="mb-3">School Management System</h4>
+                    <p class="text-muted mb-0">
+                       A digital tool that enable schools manage student records ,fees,classes,exams,and communication easily and efficiently
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">September 2025</div>
+                <div class="timeline-content animate__animated" data-animate="fadeInLeft">
+                    <h4 class="mb-3">Restaurant Mnagement System</h4>
+                    <p class="text-muted mb-0">
+                        A digital tool that manages order,menus,billing and staff coordination to streamline restaurant operations
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">Jan 2026</div>
+                <div class="timeline-content animate__animated" data-animate="fadeInRight">
+                    <h4 class="mb-3">Launching of FUSH app</h4>
+                    <p class="text-muted mb-0">
+                        A room,hostel,apartment and house rental app mainly for students that helps easily find,book and pay for affordable accommodation near their institutions
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values -->
+<section class="values-section" id="values">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-warm mb-3">Our Culture</span>
+            <h2 class="section-title text-center">Core Values</h2>
+            <p class="text-muted">The principles that guide everything we do</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 animate__animated" data-animate="fadeInUp">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4 class="mb-3">Innovation</h4>
+                    <p class="text-muted">
+                        We constantly explore new technologies and approaches to deliver 
+                        breakthrough solutions that redefine possibilities.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 animate__animated" data-animate="fadeInUp" data-delay="100">
+                <div class="value-card">
+                    <div class="value-icon warm-bg">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4 class="mb-3">Integrity</h4>
+                    <p class="text-muted">
+                        We build trust through transparency, honesty, and ethical practices 
+                        in all our engagements and partnerships.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 animate__animated" data-animate="fadeInUp" data-delay="200">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="mb-3">Collaboration</h4>
+                    <p class="text-muted">
+                        We believe in the power of teamwork, both within our organization 
+                        and with our clients, to achieve exceptional results.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 animate__animated" data-animate="fadeInUp" data-delay="300">
+                <div class="value-card">
+                    <div class="value-icon warm-bg">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h4 class="mb-3">Excellence</h4>
+                    <p class="text-muted">
+                        We strive for perfection in every project, delivering quality that 
+                        exceeds expectations and sets new industry standards.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section" id="leadership">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-teal mb-3">Leadership</span>
+            <h2 class="section-title text-center">Meet Our Leadership</h2>
+            <p class="text-muted">The experts driving our vision forward</p>
+        </div>
+        <div class="row g-4">
+            <!-- CEO -->
+            <div class="col-md-4 animate__animated" data-animate="fadeInUp">
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="{% static 'images/maneno.jpeg' %}" 
+                             class="img-fluid"
+                             alt="Maneno Kapuli - CEO"
+                             loading="lazy">
+                    </div>
+                    <div class="member-info">
+                        <h4 class="mb-2">Maneno Kapuli</h4>
+                        <p class="text-primary-teal mb-2">Co-Founder & CEO</p>
+                        <p class="text-muted small mb-3">
+                            Leads the company's vision, strategy and overall operations while actively contributing to software architecture and core product development.
+                        </p>
+                        <button class="btn btn-outline-primary btn-sm read-more-btn" 
+                                data-member="maneno-kapuli"
+                                data-bs-toggle="modal" 
+                                data-bs-target="#memberModal">
+                            Read More <i class="fas fa-chevron-right ms-1"></i>
+                        </button>
+                        <div class="member-social">
+                            <a href="#" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTO -->
+            <div class="col-md-4 animate__animated" data-animate="fadeInUp" data-delay="100">
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="{% static 'images/godfreyyy.jpeg' %}" 
+                             class="img-fluid"
+                             alt="Godfrey Augustino - CTO"
+                             loading="lazy">
+                    </div>
+                    <div class="member-info">
+                        <h4 class="mb-2">Godfrey Augustino</h4>
+                        <p class="text-primary-teal mb-2">Co-Founder & CTO</p>
+                        <p class="text-muted small mb-3">
+                            Responsible for technical leadership, system design and development standards ensuring scalable and reliable technology solutions.
+                        </p>
+                        <button class="btn btn-outline-primary btn-sm read-more-btn"
+                                data-member="godfrey-augustino"
+                                data-bs-toggle="modal" 
+                                data-bs-target="#memberModal">
+                            Read More <i class="fas fa-chevron-right ms-1"></i>
+                        </button>
+                        <div class="member-social">
+                            <a href="#" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Head of Software Development -->
+            <div class="col-md-4 animate__animated" data-animate="fadeInUp" data-delay="200">
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="{% static 'images/charles.jpeg' %}" 
+                             class="img-fluid"
+                             alt="Charles Makoye - Head of Software Development"
+                             loading="lazy">
+                    </div>
+                    <div class="member-info">
+                        <h4 class="mb-2">Charles Makoye</h4>
+                        <p class="text-primary-teal mb-2">Co-Founder & Head of Software Development</p>
+                        <p class="text-muted small mb-3">
+                            Oversees application development, system integration, and technical problem-solving across all company products.
+                        </p>
+                        <button class="btn btn-outline-primary btn-sm read-more-btn"
+                                data-member="charles-makoye"
+                                data-bs-toggle="modal" 
+                                data-bs-target="#memberModal">
+                            Read More <i class="fas fa-chevron-right ms-1"></i>
+                        </button>
+                        <div class="member-social">
+                            <a href="#" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Member Details Modal -->
+<div class="modal fade" id="memberModal" tabindex="-1" aria-labelledby="memberModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="memberModalLabel">Team Member Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <div class="member-modal-avatar">
+                            <img id="modalMemberImage" src="" alt="" class="img-fluid h-100 w-100 object-fit-cover">
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="p-4">
+                            <h3 id="modalMemberName" class="mb-2"></h3>
+                            <p id="modalMemberTitle" class="text-primary-teal mb-4"></p>
+                            <div id="modalMemberBio" class="mb-4"></div>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h6 class="text-primary-teal mb-3">Key Skills:</h6>
+                                    <div id="modalMemberSkills" class="d-flex flex-wrap gap-2"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-primary-teal mb-3">Contact:</h6>
+                                    <div id="modalMemberContact" class="d-flex flex-column gap-2"></div>
+                                </div>
+                            </div>
+                            
+                            <div id="modalMemberFunFact" class="bg-light p-3 rounded">
+                                <h6 class="text-primary-teal mb-2">Fun Fact:</h6>
+                                <p id="modalMemberFunFactText" class="mb-0 small"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                <a id="modalMemberWhatsApp" href="https://wa.me/255711416873?text=Hello%20Charles%2C%20I%20saw%20your%20profile%20on%20FUSH%20website" class="btn btn-success whatsapp-btn" target="_blank">
+                    <span class="whatsapp-content">
+                        <i class="fab fa-whatsapp me-2"></i>Message on WhatsApp
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="row align-items-center text-center text-lg-start">
+            <div class="col-lg-8 mb-4 mb-lg-0">
+                <h2 class="mb-3">Join Our Journey</h2>
+                <p class="text-muted mb-0">
+                    Be part of a team that's shaping the future of technology. 
+                    Explore career opportunities and join our mission to innovate.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                
+                <a href="{% url 'contact' %}" class="btn btn-outline-primary btn-lg ms-2">
+                    <i class="fas fa-comments me-2"></i>Partner With Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // ... (your existing animation code remains the same) ...
+
+    // Team member data for modal - FIXED VERSION
+    const teamMembers = {
+        'maneno-kapuli': {
+            name: 'Maneno Kapuli',
+        title: 'Co-Founder & Chief Executive Officer (CEO)',
+        image: "{% static 'images/maneno.jpeg' %}",
+            bio: `
+Maneno Kapuli is a visionary technology leader, innovator, and seasoned software professional with extensive experience delivering high-impact digital solutions across multiple industries and countries. As Co-Founder and CEO, he drives the companys vision, strategy, and growth while remaining deeply involved in software architecture and core product development.
+
+
+
+Professional Profile
+
+Maneno is widely recognized for his exceptional technical leadership and hands-on expertise. Over the course of his career, he has:
+
+Led and delivered 50+ information systems across web, mobile, and desktop platforms
+Developed 20+ mobile applications and 10+ desktop applications used in real-world production environments
+Worked with *10+ organizations and institutions, both locally and internationally
+
+His work consistently focuses on building scalable, secure, and business-driven solutions that solve real operational challenges.
+
+
+
+Leadership & Experience
+
+Maneno has served in diverse and high-responsibility roles, including
+
+Software Developer
+System Developer & Architect
+ICT Officer
+Technical Consultant
+Researcher
+ System Administrator
+Country Team Lead (Technical Consulting)
+
+In these roles, he has led technical teams, advised organizations on digital transformation, and overseen full system lifecycles—from requirements analysis and development to deployment, training, and long-term support.
+
+
+
+ Industry & Regional Impact
+
+Maneno has worked extensively with *cooperative organizations and enterprises in Tanzania and other countries*, supporting them with custom-built systems, automation, and data-driven decision tools. His regional exposure has strengthened his ability to design solutions that are adaptable to different operational, regulatory, and cultural environments.
+
+
+
+ Education & Strategic Expertise
+
+In addition to his strong technical background, Maneno holds a Masters degree in Business Administration and Information Management*, enabling him to bridge the gap between technology and business strategy. This combination allows him to align technical solutions with organizational goals, sustainability, and growth.
+
+
+
+ 
+`,
+            skills: ['Strategic Planning', 'Software Architecture', 'Business Development', 'Team Leadership'],
+            funFact: 'An active innovator ,Maneno is passionate about using technology to improve efficiency and service delivery,building scalable digital products for emerging markets,mentoring developers and technical teams and driving innovations through practical impact-oriented systems so as CEO he combines strategic leadership with deep technical insight to ensure the company deliver reliable ,future ready solutions for clients and partners',
+            contact: {
+                email: 'manenokapuli47@gmail.com',
+                phone: '+255687123494',
+                whatsapp: '+255687123494',
+                location: 'Arusha, Tanzania'
+            }
+        },
+        'godfrey-augustino': {
+           name: 'Godfrey Augustino',
+        title: 'Co-Founder & Chief Technology Officer (CTO)',
+        image: "{% static 'images/godfreyy.jpeg' %}",
+            bio: `Godfrey Augustino is the Co-Founder and CTO, bringing years of experience working with diverse organizations across multiple industries. He specializes in software development, business administration, and strategic planning, with a strong ability to translate technical solutions into business value. Godfrey plays a key role in influencing clients, driving innovation, and shaping long-term technology strategies that support sustainable growth.`,
+            skills: ['Software development', 'Cloud Architecture', 'Bussiness planning', 'Security',],
+            funFact: 'Turns complex into simple scalable solutions,Loves blending business strategy with cutting-edge technology,Known for influencing clients with clear, practical ideas and Enjoys planning years ahead—both in tech and life',
+            contact: {
+                email: 'zillgates522@gmail.com',
+                phone: '+255777675021',  
+                whatsapp: '+255777675021', 
+                location: 'Temeke, Dar es Salaam'
+            }
+        },
+        'charles-makoye': {
+            name: 'Charles Makoye',
+        title: 'Co-Founder & General Director',
+        image: "{% static 'images/charles.jpeg' %}",
+            bio: `With 7 years of experience in software engineering and team management, Charles ensures our development processes are efficient and our products exceed quality standards.`,
+            skills: ['Agile Methodologies', 'Full-Stack Development', 'Quality Assurance', 'Mentoring', 'System Integration'],
+            funFact: 'Classical guitar player who performs at local venues and has completed 3 full marathons.',
+            contact: {
+                email: 'charles@example.com',
+                phone: '+255711416873',
+                whatsapp: '+255711416873',
+                location: 'Dodoma, Tanzania'
+            }
+        }
+    };
+
+    // Modal functionality - FIXED VERSION
+    document.addEventListener('DOMContentLoaded', function() {
+        const memberModal = document.getElementById('memberModal');
+        const readMoreButtons = document.querySelectorAll('.read-more-btn');
+        
+        // Function to create WhatsApp URL - IMPROVED
+        function createWhatsAppUrl(phoneNumber, name) {
+            // Clean the phone number
+            let cleanNumber = phoneNumber.toString().trim();
+            
+            // Remove all non-digit characters
+            cleanNumber = cleanNumber.replace(/\D/g, '');
+            
+            // For Tanzania numbers starting with 0, convert to 255
+            if (cleanNumber.startsWith('0')) {
+                cleanNumber = '255' + cleanNumber.substring(1);
+            }
+            
+            // Ensure it has country code
+            if (cleanNumber.length === 9 && !cleanNumber.startsWith('255')) {
+                cleanNumber = '255' + cleanNumber;
+            }
+            
+            // Create a simple message without emoji
+            const message = `Hello ${name}, I saw your profile on the FUSH Holding Companies website and would like to connect with you.`;
+            
+            // Create the WhatsApp URL
+            return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+        }
+        
+        // Function to update modal content - FIXED
+        function updateModalContent(memberData) {
+            // Update basic info
+            document.getElementById('modalMemberName').textContent = memberData.name;
+            document.getElementById('modalMemberTitle').textContent = memberData.title;
+            document.getElementById('modalMemberImage').src = memberData.image;
+            document.getElementById('modalMemberImage').alt = memberData.name;
+            document.getElementById('modalMemberBio').textContent = memberData.bio;
+            document.getElementById('modalMemberFunFactText').textContent = memberData.funFact;
+            
+            // Create WhatsApp URL
+            const whatsappUrl = createWhatsAppUrl(memberData.contact.whatsapp, memberData.name);
+            
+            // DEBUG: Log the generated URL
+            console.log('Generated WhatsApp URL for', memberData.name + ':', whatsappUrl);
+            console.log('Phone number used:', memberData.contact.whatsapp);
+            
+            // Set WhatsApp button
+            const whatsappBtn = document.getElementById('modalMemberWhatsApp');
+            if (whatsappBtn) {
+                whatsappBtn.href = whatsappUrl;
+                // Add a click handler for debugging
+                whatsappBtn.addEventListener('click', function(e) {
+                    console.log('Opening WhatsApp URL:', this.href);
+                    // Let the link work normally
+                });
+            }
+            
+            // Update skills
+            const skillsContainer = document.getElementById('modalMemberSkills');
+            skillsContainer.innerHTML = '';
+            memberData.skills.forEach(skill => {
+                const skillTag = document.createElement('span');
+                skillTag.className = 'skill-tag';
+                skillTag.textContent = skill;
+                skillsContainer.appendChild(skillTag);
+            });
+            
+            // Update contact info with clickable WhatsApp link
+            const contactContainer = document.getElementById('modalMemberContact');
+            contactContainer.innerHTML = `
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>${memberData.contact.email}</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="${whatsappUrl}" target="_blank" class="text-decoration-none text-dark">
+                        <span>${memberData.contact.whatsapp}</span>
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:${memberData.contact.phone.replace(/\s/g, '')}" class="text-decoration-none text-dark">
+                        <span>${memberData.contact.phone}</span>
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>${memberData.contact.location}</span>
+                </div>
+            `;
+        }
+        
+        // Add click event to all Read More buttons
+        readMoreButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const memberId = this.getAttribute('data-member');
+                const memberData = teamMembers[memberId];
+                
+                if (memberData) {
+                    updateModalContent(memberData);
+                }
+            });
+        });
+        
+        // Clean up modal on close
+        if (memberModal) {
+            memberModal.addEventListener('hidden.bs.modal', function() {
+                // Reset all content
+                document.getElementById('modalMemberName').textContent = '';
+                document.getElementById('modalMemberTitle').textContent = '';
+                document.getElementById('modalMemberImage').src = '';
+                document.getElementById('modalMemberImage').alt = '';
+                document.getElementById('modalMemberBio').textContent = '';
+                document.getElementById('modalMemberFunFactText').textContent = '';
+                
+                const skillsContainer = document.getElementById('modalMemberSkills');
+                if (skillsContainer) skillsContainer.innerHTML = '';
+                
+                const contactContainer = document.getElementById('modalMemberContact');
+                if (contactContainer) contactContainer.innerHTML = '';
+                
+                const whatsappBtn = document.getElementById('modalMemberWhatsApp');
+                if (whatsappBtn) {
+                    whatsappBtn.href = '#';
+                    // Remove any existing click handlers
+                    whatsappBtn.replaceWith(whatsappBtn.cloneNode(true));
+                }
+            });
+        }
+        
+        // Mobile expand functionality
+        const teamMembersExpand = document.querySelectorAll('.team-member');
+        
+        teamMembersExpand.forEach(member => {
+            const readMoreBtn = member.querySelector('.read-more-btn');
+            const extraInfo = member.querySelector('.member-extra-info');
+            
+            if (readMoreBtn && extraInfo) {
+                // Create mobile expand button
+                const mobileExpandBtn = readMoreBtn.cloneNode(true);
+                mobileExpandBtn.classList.add('mobile-expand-btn');
+                mobileExpandBtn.innerHTML = 'Read More <i class="fas fa-chevron-down ms-1"></i>';
+                
+                // Add click event for mobile expand
+                mobileExpandBtn.addEventListener('click', function(e) {
+                    if (window.innerWidth < 768) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        const isExpanded = extraInfo.classList.contains('show');
+                        
+                        if (isExpanded) {
+                            extraInfo.classList.remove('show');
+                            this.innerHTML = 'Read More <i class="fas fa-chevron-down ms-1"></i>';
+                        } else {
+                            extraInfo.classList.add('show');
+                            this.innerHTML = 'Show Less <i class="fas fa-chevron-up ms-1"></i>';
+                            
+                            // Scroll to expanded content
+                            extraInfo.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                    }
+                });
+                
+                // Insert mobile button before desktop button
+                readMoreBtn.parentNode.insertBefore(mobileExpandBtn, readMoreBtn);
+                
+                // Function to update button visibility
+                function updateButtonVisibility() {
+                    if (window.innerWidth >= 768) {
+                        readMoreBtn.style.display = 'inline-block';
+                        mobileExpandBtn.style.display = 'none';
+                        extraInfo.classList.remove('show');
+                        mobileExpandBtn.innerHTML = 'Read More <i class="fas fa-chevron-down ms-1"></i>';
+                    } else {
+                        readMoreBtn.style.display = 'none';
+                        mobileExpandBtn.style.display = 'inline-block';
+                    }
+                }
+                
+                // Initial setup
+                updateButtonVisibility();
+                
+                // Update on resize
+                window.addEventListener('resize', updateButtonVisibility);
+            }
+        });
+        
+        // TEST: Add a test function to verify WhatsApp URLs
+        function testWhatsAppLinks() {
+            console.log('=== Testing WhatsApp Links ===');
+            Object.keys(teamMembers).forEach(key => {
+                const member = teamMembers[key];
+                const url = createWhatsAppUrl(member.contact.whatsapp, member.name);
+                console.log(`${member.name}: ${url}`);
+                console.log(`  Original number: ${member.contact.whatsapp}`);
+                console.log(`  Generated URL: ${url}`);
+                console.log('---');
+            });
+        }
+        
+        // Run test on page load
+        setTimeout(testWhatsAppLinks, 1000);
+    });
+</script>
+{% endblock %}

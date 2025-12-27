@@ -1,0 +1,212 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static jazzmin %}
+
+{% block content_title %}Dashboard{% endblock %}
+
+{% block breadcrumbs %}
+<ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'admin:index' %}">{% trans 'Home' %}</a></li>
+    <li class="breadcrumb-item active">{% trans 'Dashboard' %}</li>
+</ol>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Stats Cards -->
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3>{{ total_services }}</h3>
+                <p>Services</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <a href="{% url 'admin:fush_service_changelist' %}" class="small-box-footer">
+                More info <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-success">
+            <div class="inner">
+                <h3>{{ total_projects }}</h3>
+                <p>Projects</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-project-diagram"></i>
+            </div>
+            <a href="{% url 'admin:fush_project_changelist' %}" class="small-box-footer">
+                More info <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3>{{ total_blog_posts }}</h3>
+                <p>Blog Posts</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <a href="{% url 'admin:fush_blogpost_changelist' %}" class="small-box-footer">
+                More info <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-danger">
+            <div class="inner">
+                <h3>{{ unread_messages }}</h3>
+                <p>Unread Messages</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <a href="{% url 'admin:fush_contactmessage_changelist' %}?is_read__exact=0" class="small-box-footer">
+                More info <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Projects -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Recent Projects</h3>
+                <div class="card-tools">
+                    <span class="badge badge-primary">{{ active_projects }}/{{ total_projects }} Active</span>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <ul class="nav nav-pills flex-column">
+                    {% for project in recent_projects %}
+                    <li class="nav-item">
+                        <a href="{% url 'admin:fush_project_change' project.id %}" class="nav-link">
+                            {{ project.title }}
+                            <span class="float-right">
+                                <span class="badge badge-{% if project.is_active %}success{% else %}secondary{% endif %}">
+                                    {{ project.completion_date|date:"M d, Y" }}
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+                    {% empty %}
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            No recent projects
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="{% url 'admin:fush_project_changelist' %}" class="uppercase">View All Projects</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Contact Messages -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Recent Contact Messages</h3>
+                <div class="card-tools">
+                    <span class="badge badge-danger">{{ unread_messages }} Unread</span>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <ul class="nav nav-pills flex-column">
+                    {% for message in recent_messages %}
+                    <li class="nav-item">
+                        <a href="{% url 'admin:fush_contactmessage_change' message.id %}" class="nav-link">
+                            <div class="d-flex justify-content-between">
+                                <span>{{ message.name }}</span>
+                                <span class="badge badge-{% if message.is_read %}secondary{% else %}primary{% endif %}">
+                                    {{ message.created_at|timesince }} ago
+                                </span>
+                            </div>
+                            <small class="text-muted">{{ message.subject|truncatechars:30 }}</small>
+                        </a>
+                    </li>
+                    {% empty %}
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            No recent messages
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="{% url 'admin:fush_contactmessage_changelist' %}" class="uppercase">View All Messages</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Quick Actions -->
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Quick Actions</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <a href="{% url 'admin:fush_service_add' %}" class="btn btn-app">
+                            <i class="fas fa-plus"></i> Add Service
+                        </a>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <a href="{% url 'admin:fush_project_add' %}" class="btn btn-app">
+                            <i class="fas fa-plus"></i> Add Project
+                        </a>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <a href="{% url 'admin:fush_blogpost_add' %}" class="btn btn-app">
+                            <i class="fas fa-plus"></i> Add Blog Post
+                        </a>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <a href="{% url 'admin:fush_testimonial_add' %}" class="btn btn-app">
+                            <i class="fas fa-plus"></i> Add Testimonial
+                        </a>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <a href="{% url 'admin:fush_news_add' %}" class="btn btn-app">
+                            <i class="fas fa-plus"></i> Add News
+                        </a>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <a href="{% url 'admin:fush_policy_add' %}" class="btn btn-app">
+                            <i class="fas fa-plus"></i> Add Policy
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extrajs %}
+<script>
+// Add some custom JavaScript for the dashboard
+$(document).ready(function() {
+    // Auto-refresh unread messages count every 30 seconds
+    setInterval(function() {
+        $.get('/admin/fush/contactmessage/unread-count/', function(data) {
+            $('#unread-count').text(data.count);
+        });
+    }, 30000);
+});
+</script>
+{% endblock %}

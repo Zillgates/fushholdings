@@ -1,0 +1,143 @@
+{% extends 'fush/base.html' %}
+
+{% block title %}Projects - {{ company_name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center fade-in">
+                <span class="badge-teal mb-3">Our Portfolio</span>
+                <h1 class="display-5 fw-bold mb-4">From problem to solution</h1>
+                <p class="lead mb-4">Explore our portfolio of successful projects that showcase our expertise in delivering innovative technology solutions across various industries.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <h3 class="mb-0">Featured Projects</h3>
+                <p class="text-muted mb-0">{{ projects|length }} projects completed</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-primary active">All</button>
+                    <button type="button" class="btn btn-outline-primary">Web</button>
+                    <button type="button" class="btn btn-outline-primary">Mobile</button>
+                    <button type="button" class="btn btn-outline-primary">AI/ML</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-lg-4 col-md-6">
+                <div class="project-card h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             class="card-img-top" 
+                             alt="{{ project.title }}"
+                             style="height: 200px; object-fit: cover;">
+                        <span class="badge-teal position-absolute" style="top: 15px; right: 15px;">
+                            {{ project.technologies|truncatechars:15 }}
+                        </span>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title mb-2">{{ project.title }}</h5>
+                        <p class="card-text text-muted mb-3">{{ project.description|truncatechars:150 }}</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <span class="text-muted">
+                                    <i class="fas fa-user me-1"></i>
+                                    {{ project.client_name }}
+                                </span>
+                            </div>
+                            <div>
+                                <span class="text-muted">
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    {{ project.completion_date|date:"M Y" }}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="#" class="btn btn-sm btn-primary">View Details</a>
+                            {% if project.live_url %}
+                            <a href="{{ project.live_url }}" target="_blank" class="text-primary-teal text-decoration-none">
+                                <i class="fas fa-external-link-alt me-1"></i>Live Demo
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="service-icon mx-auto mb-4">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3>Our Projects</h3>
+                <p class="text-muted mb-4">We're currently updating our portfolio. Check back soon for our latest work!</p>
+                <a href="{% url 'contact' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Start Your Project
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="mt-5">
+            <nav aria-label="Project pagination">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    {% for num in page_obj.paginator.page_range %}
+                    <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endfor %}
+                    
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 bg-light-gray">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="mb-3">Have a Project in Mind?</h2>
+                <p class="text-muted mb-0">Let's discuss how we can bring your vision to life with our expertise and technology solutions.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{% url 'contact' %}" class="btn btn-warm btn-lg">
+                    <i class="fas fa-lightbulb me-2"></i>Start a Project
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
